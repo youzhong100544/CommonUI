@@ -1,0 +1,74 @@
+{
+	// 指向 Oxlint 的配置 Schema，开启 IDE 自动补全和校验
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+
+	// 启用的插件列表
+	"plugins": ["typescript", "unicorn", "oxc"],
+
+	//  按类别设置规则的严重级别
+	"categories": {
+		"correctness": "error", // 代码正确性问题（如语法错误、明显 Bug）直接报错
+		"suspicious": "warn" // 可疑代码（如疑似写错、无效操作）给出警告
+	},
+
+	"rules": {
+		// --- TS 项目推荐规则 ---
+		"typescript/no-explicit-any": "warn", // 禁止使用 any 类型，鼓励使用 unknown 或具体类型
+		"typescript/no-unused-vars": "warn", // 检测并警告已声明但未使用的变量
+
+		// 以下规则依赖类型感知（typeAware: true）
+		"typescript/no-floating-promises": "error", // 禁止未处理的 Promise（防止异步错误被吞）
+		"typescript/no-misused-promises": "error", // 禁止在需要非 Promise 的地方误用 Promise
+		"typescript/no-unsafe-assignment": "warn", // 检测不安全的赋值（如 any 类型赋值）
+
+		// --- 常用配置 ---
+		"no-console": "warn", // 提示不要使用 console
+		/*
+			在实际开发中，你可能会有“必须用 console”或者“局部需要调试”的需求，Oxlint 提供了灵活的解决方案：
+			1. 允许特定的 console 方法（如只允许报错）
+				如果你希望禁止 console.log，但允许保留 console.error 用于捕获线上异常，可以这样配置：
+
+					"rules": {
+						"no-console": ["warn", { "allow": ["error", "warn"] }]
+					}
+			
+			2. 在代码中临时忽略规则（Inline Ignore）
+				如果某一行代码必须使用 console.log 或 debugger，可以在该行上方添加 Oxlint 支持的忽略注释，这样就不会触发警告或报错：
+		
+					// 临时忽略下一行的 no-console 规则
+					// oxlint-disable-next-line no-console
+					console.log("这是一条特殊的调试信息");
+
+					// 或者直接在行尾忽略
+					debugger; // oxlint-disable-line no-debugger
+		*/
+
+		"no-debugger": "error" // 严格禁止 debugger 语句
+	},
+
+	"options": {
+		"typeAware": true
+	},
+
+	"overrides": [
+		{
+			"files": ["src/js/**"],
+			"env": {
+				"browser": true
+			}
+		},
+		{
+			"files": ["scripts/**"],
+			"env": {
+				"node": true
+			},
+			"rules": {
+				"no-console": "off",
+				"typescript/no-unsafe-assignment": "off"
+			}
+		}
+	],
+
+	// 忽略检查的目录
+	"ignorePatterns": ["node_modules/**", "dist/**"]
+}

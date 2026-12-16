@@ -1,0 +1,77 @@
+{
+	"editor.wordWrap": "off", // 设置编辑器中的文本不自动换行
+	"editor.minimap.enabled": false, // 禁用编辑器右侧的缩略图（Minimap）显示
+
+	"editor.wordWrapColumn": 1024,
+	"diffEditor.wordWrap": "off",
+
+	"files.autoSave": "afterDelay",
+
+	"editor.tabSize": 4, // 设置缩进空格数为 4
+	// "editor.insertSpaces": true,     // 使用空格而非制表符进行缩进
+	"editor.insertSpaces": false, // 使用制表符而非空格进行缩进
+	"editor.autoIndent": "advanced", // 启用高级自动缩进功能
+
+	// editor.formatOnSave: 设置为 true 时，每次保存文件时，VSCode都会自动对代码进行格式化。
+	// "editor.formatOnSave": false,
+	// editor.formatOnPaste: 设置为 true 时，每次粘贴代码后，VSCode都会自动进行格式化。有时候，这可能会干扰到快速的复制粘贴操作。
+	"editor.formatOnPaste": false,
+	// editor.formatOnType: 设置为 true 时，每次在编辑器中键入代码时，格式化会在光标移动到下一行之前自动执行。
+	"editor.formatOnType": true,
+
+
+	// Start - Oxc
+	"editor.defaultFormatter": "oxc.oxc-vscode",
+	// "editor.formatOnSave": true,
+	"editor.formatOnSave": false, // disable default behavior
+	"editor.formatOnSaveMode": "file", // tell oxfmt to format the whole file, not only the modified lines
+	"editor.codeActionsOnSave": {
+		"source.format.oxc": "always", // run formatter first
+		"source.fixAll.oxc": "always" // run lint fixes after
+	},
+	// Or enable it for specific file types:
+	"[javascript]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode",
+		"editor.formatOnSave": true
+	},
+	"[typescript]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode",
+		"editor.formatOnSave": true
+	},
+
+	"oxc.enable": true,
+	"oxc.lint.run": "onType", // onSave | onType
+	"oxc.fixKind": "all", // safe_fix | safe_fix_or_suggestion | dangerous_fix | dangerous_fix_or_suggestion | none | all
+
+	// End - Oxc
+
+	// Start - markdown
+	/*
+		警告来源：**markdownlint 插件 MD010（no-hard-tabs）**，默认代码块里的 tab 也会告警
+
+		直接加到 VSCode `settings.json`（用户设置）：
+
+		{
+			"markdownlint.config": {
+				"MD010": {
+					"code_blocks": false
+				}
+			}
+		}
+
+		如果你想**完全关掉 MD010，全文都不检查 tab**，写成：
+
+		{
+			"markdownlint.config": {
+				"MD010": false
+			}
+		}
+	*/
+	"markdownlint.config": {
+		"MD010": {
+			"code_blocks": false
+		}
+	}
+
+	// End - markdown
+}

@@ -1,0 +1,23 @@
+{
+	"$schema": "./node_modules/oxfmt/configuration_schema.json",
+
+	// ignorePatterns：用于排除格式化的通配符模式
+	"ignorePatterns": [".git/**", ".github/**", ".vscode/**", "node_modules/**", "**/dist/**", "docs/**", "README.md"],
+
+	// printWidth：行宽限制（默认：100）
+	"printWidth": 128,
+	// tabWidth：每个缩进级别的空格数（默认：2）
+	"tabWidth": 4,
+	// useTabs：使用制表符代替空格（默认：false）
+	"useTabs": true,
+	// semi：添加分号（默认：是）
+	"semi": true,
+	// singleQuote：使用单引号（默认：false）
+	"singleQuote": false
+
+	// trailingComma：多行结构中的尾随逗号（默认值：“all”）
+
+	// experimentalSortImports：配置导入排序（默认禁用）
+	// experimentalSortPackageJson：配置 package.json 排序（默认启用）
+	// experimentalTailwindcss：配置 Tailwind 类排序（默认禁用）
+}
