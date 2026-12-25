@@ -1,6 +1,0 @@
-@charset "UTF-8";
-
-@layer c_ui.reset, c_ui.components;
-
-@import url("base/reset.css");
-@import url("components/alert.css");

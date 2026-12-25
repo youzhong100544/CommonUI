@@ -55,50 +55,43 @@ npm install -D typescript
 
 |         包名          |        作用        |                                      说明                                       |
 |:---------------------:|:------------------:|:-------------------------------------------------------------------------------:|
-|       rolldown        |    JavaScript 打包 |             将 TypeScript 入口打包为 ESM、CJS、IIFE 和 UMD 格式             |
-|  rolldown-plugin-dts  |    类型声明生成    |                  在构建过程中生成 TypeScript `.d.ts` 声明文件                  |
+|       rolldown        |    JavaScript 打包 |             将 TypeScript 入口打包为 ESM、CJS、IIFE 和 UMD 格式                 |
+|  rolldown-plugin-dts  |    类型声明生成    |                  在构建过程中生成 TypeScript `.d.ts` 声明文件                   |
 
 **Lightning CSS**  
 
-|   包名    |       作用       |                                  说明                                  |
-|:---------:|:----------------:|:----------------------------------------------------------------------:|
-| lightningcss | CSS 打包与压缩 | 打包 CSS 入口及其导入，并生成普通和压缩后的 CSS 文件                  |
+|   包名       |       作用       |                                  说明                                  |
+|:------------:|:----------------:|:----------------------------------------------------------------------:|
+| lightningcss |  CSS 打包与压缩  | 打包 CSS 入口及其导入，并生成普通和压缩后的 CSS 文件                   |
 
 **Oxlint 和 Oxfmt**  
 
-| 组织 |      包名       |       作用       |                         说明                         |
-|:----:|:---------------:|:----------------:|:----------------------------------------------------:|
-| Oxc  |     oxlint      | 代码静态检查工具 |                    检查 JavaScript 和 TypeScript 代码                    |
-|      | oxlint-tsgolint | 类型感知规则支持 | 为 Oxlint 提供 TypeScript 类型感知规则                  |
+| 组织 |      包名       |       作用       |                          说明                          |
+|:----:|:---------------:|:----------------:|:------------------------------------------------------:|
+| Oxc  |     oxlint      | 代码静态检查工具 |                    检查 JavaScript 和 TypeScript 代码  |
+|      | oxlint-tsgolint | 类型感知规则支持 | 为 Oxlint 提供 TypeScript 类型感知规则                 |
 |      |      oxfmt      |  代码格式化工具  |                    格式化项目源代码                    |
 
 ## 4. 项目规划
 
 ### 4.1. 项目目标
 
-CommonUI 是一个类似 Layui 的静态 UI 组件库：用原生 HTML、CSS 和 TypeScript 开发可复用组件，帮助你系统串联前端知识，并服务于后台管理、博客等项目。
-
-它只提供组件样式和必要的浏览器交互，不负责业务路由、权限、数据请求等应用功能。
-组件在浏览器中运行；Node.js 仅用于开发、检查和构建。
+- 使用原生 HTML、CSS、TypeScript + ES Modules 开发静态 UI 组件库。
+- 类似 Layui，服务后台管理、博客等页面。
+- 浏览器负责组件展示和交互；Node.js 仅用于开发、检查和构建。
+- 不使用 Vue、React、Webpack、Vite 等框架或重型构建工具。
 
 ### 4.2. 技术路线
 
-|      用途      |                   方案                   | 说明 |
-|:--------------:|:----------------------------------------:|:----:|
-|    组件结构    |              原生 HTML                   |      |
-|      样式      |   原生 CSS，类名统一使用 c_ui- 前缀      |      |
-|    交互逻辑    |       TypeScript + ES Modules            |      |
-|   开发与构建   |            Node.js + npm                 |      |
-|    JS 打包     | Rolldown，输出浏览器 ESM、CJS、IIFE、UMD |      |
-|    JS 转换     |    使用 Rolldown 内置的 Oxc 能力         |      |
-|    类型检查    |       TypeScript 编译器 `tsc`            |      |
-|  类型声明生成  |   Rolldown + `rolldown-plugin-dts`       |      |
-| CSS 打包与压缩 |            Lightning CSS                 |      |
-|    代码检查    |                oxlint                    |      |
-|   代码格式化   |                oxfmt                     |      |
-
-`tsc` 只负责类型检查；Rolldown 负责 JS 打包，并通过 `rolldown-plugin-dts` 生成类型声明；Lightning CSS 单独处理 CSS。
-不使用 Rollup、Vue、React、Webpack 或 Vite。
+- 开发环境：Node.js >=26.0.0、npm >=11.20.0
+- JavaScript：TypeScript + ES Modules
+- 类型检查：tsc --noEmit
+- JS 构建：Rolldown
+- 类型声明：rolldown-plugin-dts
+- CSS 构建：Lightning CSS
+- 代码检查：Oxlint
+- 格式化：Oxfmt
+- 包管理：npm + package-lock.json
 
 ### 4.3. 首版构建产物
 
@@ -108,13 +101,18 @@ dist/
 │  ├─ common_ui.css
 │  └─ common_ui.min.css
 └─ js/
-   ├─ common_ui.cjs.js
    ├─ common_ui.es.js
+   ├─ common_ui.cjs.js
    ├─ common_ui.iife.js
    ├─ common_ui.umd.js
    └─ types/
       └─ index.d.ts
 ```
+
+- 只输出四种实际格式：ESM、CJS、IIFE、UMD。
+- .cjs.js 保留为形式说明，不作为 Node 模块导入。
+- IIFE 全局变量为 CommonUI。
+- 构建前通过 Node 原生 glob 清理旧的 common_ui*.js 文件。
 
 CSS 和 JS 分开引入；
 纯样式组件无需加载 JS。
@@ -477,9 +475,90 @@ npm run build
 }
 ```
 
-## 6. 版本更新日志
+## 6. 版本与开发文档规划
 
-### 6.1. 0.0.0
+### 6.1. 版本号规划
+
+CommonUI 使用以下版本号规则：
+
+```text
+0.1.0 -> 0.2.0 -> 0.3.0
+0.1.1、0.2.1 为对应版本的修复版本
+```
+
+- `0.x.0`：新增功能、组件或阶段性里程碑。
+- `0.x.y`：修复已发布版本的问题，不增加新功能。
+- `1.0.0`：API 基本稳定，开始承诺兼容性。
+
+尚未发布的版本发现问题时，直接修正该版本，不必创建补丁版本。
+已发布或已打 Git tag 的版本发现问题时，创建补丁版本，例如 `0.1.0 -> 0.1.1`。
+
+版本号与 Git tag 对应，例如：
+
+```text
+0.1.0 -> v0.1.0
+0.1.1 -> v0.1.1
+0.2.0 -> v0.2.0
+```
+
+### 6.2. 开发文档目录
+
+每个版本新增独立的开发文档：
+
+```text
+docs/
+└─ development/
+   ├─ README.md
+   ├─ v0.1.0.md
+   ├─ v0.1.1.md
+   └─ v0.2.0.md
+```
+
+- `docs/development/README.md`：文档目录、版本规则和索引。
+- `v0.1.0.md`：只记录 `0.1.0` 的开发过程。
+- `v0.1.1.md`：只记录 `0.1.1` 的修复过程。
+- `v0.2.0.md`：只记录 `0.2.0` 的新增功能和变更。
+
+已发布版本的文档尽量保持不可变；发现文档错误可以修正，但不要把其他版本的内容混入其中。
+
+### 6.3. 版本文档内容
+
+每个版本文档至少记录：
+
+1. 版本目标
+2. 开发范围
+3. 开发流程
+4. 新增文件
+5. 修改文件
+6. 删除文件
+7. 关键设计决策
+8. 验证结果
+9. 问题及处理
+10. 未完成事项
+11. Git 提交和 tag
+
+文件变更记录只需说明文件用途、增加或修改原因，以及是否影响构建、API 或兼容性，不需要记录每一行代码变化。
+
+### 6.4. Git 提交与 tag
+
+实现和开发文档分别提交：
+
+```text
+feat: complete v0.1.0 implementation
+docs: add v0.1.0 development notes
+```
+
+文档提交后，为对应实现版本创建 Git tag：
+
+```text
+v0.1.0
+```
+
+文档需要引用 Git 提交哈希时，应引用已经提交的实现提交，不修改或重写已有提交。
+
+## 7. 版本更新日志
+
+### 7.1. 0.0.0
 
 1. 初始化项目
 2. 初始化相关文档、配置文件
