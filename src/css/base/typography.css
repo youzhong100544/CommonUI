@@ -1,0 +1,81 @@
+@charset "UTF-8";
+
+/* CommonUI 基础排版：通过主题 Token 定义页面文字、标题、链接和焦点样式。 */
+
+@layer c_ui.base {
+	body {
+		font-family: var(--c_ui-font-family-base);
+		font-size: var(--c_ui-font-size-md);
+		font-weight: var(--c_ui-font-weight-normal);
+		line-height: var(--c_ui-line-height-normal);
+		background-color: var(--c_ui-color-background);
+		color: var(--c_ui-color-text);
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-weight: var(--c_ui-font-weight-semibold);
+		line-height: var(--c_ui-line-height-tight);
+	}
+
+	h1 {
+		font-size: var(--c_ui-font-size-4xl);
+	}
+
+	h2 {
+		font-size: var(--c_ui-font-size-3xl);
+	}
+
+	h3 {
+		font-size: var(--c_ui-font-size-2xl);
+	}
+
+	h4 {
+		font-size: var(--c_ui-font-size-xl);
+	}
+
+	h5 {
+		font-size: var(--c_ui-font-size-lg);
+	}
+
+	h6 {
+		font-size: var(--c_ui-font-size-md);
+	}
+
+	small {
+		font-size: var(--c_ui-font-size-sm);
+	}
+
+	code,
+	kbd,
+	pre,
+	samp {
+		font-family: var(--c_ui-font-family-mono);
+	}
+
+	strong,
+	b {
+		font-weight: var(--c_ui-font-weight-bold);
+	}
+
+	a {
+		color: var(--c_ui-color-link);
+	}
+
+	a:hover {
+		color: var(--c_ui-color-link-hover);
+	}
+
+	a:focus-visible,
+	button:focus-visible,
+	input:focus-visible,
+	select:focus-visible,
+	textarea:focus-visible {
+		outline: var(--c_ui-border-width-strong) solid var(--c_ui-color-focus);
+		outline-offset: 2px;
+	}
+}
