@@ -1,9 +1,10 @@
 @charset "UTF-8";
 
-/* CommonUI CSS 构建入口：按层级引入主题 Token、Reset 和基础排版。 */
+/* CommonUI CSS 构建入口：按层级引入主题 Token、Reset、基础排版和组件。 */
 
-@layer c_ui.tokens, c_ui.reset, c_ui.base;
+@layer c_ui.tokens, c_ui.reset, c_ui.base, c_ui.components;
 
 @import url("tokens/theme.css");
 @import url("base/reset.css");
 @import url("base/typography.css");
+@import url("components/alert.css");

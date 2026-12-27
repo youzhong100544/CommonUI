@@ -4,8 +4,8 @@
 	// ignorePatterns：用于排除格式化的通配符模式
 	"ignorePatterns": [".git/**", ".github/**", ".vscode/**", "node_modules/**", "**/dist/**", "docs/**", "README.md"],
 
-	// printWidth：行宽限制（默认：100）
-	"printWidth": 128,
+	// printWidth：行宽限制（默认：100）Oxfmt 允许范围是 1–320
+	"printWidth": 256,
 	// tabWidth：每个缩进级别的空格数（默认：2）
 	"tabWidth": 4,
 	// useTabs：使用制表符代替空格（默认：false）

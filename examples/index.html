@@ -3,9 +3,222 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>CommonUI</title>
+		<title>CommonUI Alert 示例</title>
+		<link rel="stylesheet" href="../dist/css/common_ui.css" />
 	</head>
 	<body>
-		<h1>CommonUI</h1>
+		<main>
+			<h1>CommonUI Alert 示例</h1>
+			<p>本页面使用 IIFE 构建产物验证 Alert 的状态、关闭、焦点和初始化清理。</p>
+
+			<section aria-labelledby="operations-title">
+				<h2 id="operations-title">操作区</h2>
+				<button id="init-alerts" type="button">初始化 Alert</button>
+				<button id="reinit-alerts" type="button">再次初始化</button>
+				<button id="cleanup-alert" type="button" disabled>清理一次</button>
+				<button id="cleanup-all-alerts" type="button" disabled>清理全部</button>
+				<button id="add-alert" type="button">新增动态 Alert</button>
+				<button id="toggle-theme" type="button" aria-pressed="false">切换到暗色</button>
+				<button id="clear-log" type="button">清空日志</button>
+				<label>
+					<input id="prevent-next-close" type="checkbox" />
+					阻止下一次关闭
+				</label>
+			</section>
+
+			<section aria-labelledby="alerts-title">
+				<h2 id="alerts-title">Alert 区域</h2>
+				<button id="before-alert" type="button">前置可聚焦按钮</button>
+
+				<div id="alert-list">
+					<div class="c_ui-alert c_ui-alert--info" data-c-ui-alert role="status">
+						<p class="c_ui-alert__message">信息提示：这是信息状态的 Alert。</p>
+						<button class="c_ui-alert__close" type="button" data-c-ui-alert-dismiss aria-label="关闭提示">×</button>
+					</div>
+
+					<div class="c_ui-alert c_ui-alert--success" data-c-ui-alert role="status">
+						<p class="c_ui-alert__message">成功提示：操作已经成功完成。</p>
+						<button class="c_ui-alert__close" type="button" data-c-ui-alert-dismiss aria-label="关闭提示">×</button>
+					</div>
+
+					<div class="c_ui-alert c_ui-alert--warning" data-c-ui-alert role="alert">
+						<p class="c_ui-alert__message">警告提示：请检查当前输入。</p>
+						<button class="c_ui-alert__close" type="button" data-c-ui-alert-dismiss aria-label="关闭提示">×</button>
+					</div>
+
+					<div class="c_ui-alert c_ui-alert--danger" data-c-ui-alert role="alert">
+						<p class="c_ui-alert__message">危险提示：操作失败，请重试。</p>
+						<button class="c_ui-alert__close" type="button" data-c-ui-alert-dismiss aria-label="关闭提示">×</button>
+					</div>
+				</div>
+
+				<button id="after-alert" type="button">后置可聚焦按钮</button>
+			</section>
+
+			<section aria-labelledby="log-title">
+				<h2 id="log-title">状态日志</h2>
+				<ul id="alert-log" aria-live="polite"></ul>
+			</section>
+		</main>
+
+		<script src="../dist/js/common_ui.iife.js"></script>
+		<script>
+			const alertList = document.querySelector("#alert-list");
+			const alertLog = document.querySelector("#alert-log");
+			const initButton = document.querySelector("#init-alerts");
+			const reinitButton = document.querySelector("#reinit-alerts");
+			const cleanupButton = document.querySelector("#cleanup-alert");
+			const cleanupAllButton = document.querySelector("#cleanup-all-alerts");
+			const addAlertButton = document.querySelector("#add-alert");
+			const toggleThemeButton = document.querySelector("#toggle-theme");
+			const clearLogButton = document.querySelector("#clear-log");
+			const preventNextClose = document.querySelector("#prevent-next-close");
+
+			const cleanupFunctions = [];
+			let initCount = 0;
+			let dynamicAlertIndex = 0;
+
+			function addLog(message) {
+				const item = document.createElement("li");
+				item.textContent = message;
+				alertLog.append(item);
+
+				while (alertLog.children.length > 10) {
+					alertLog.firstElementChild.remove();
+				}
+				alertLog.scrollTop = alertLog.scrollHeight;
+			}
+
+			function updateCleanupButtons() {
+				const hasCleanup = cleanupFunctions.length > 0;
+				cleanupButton.disabled = !hasCleanup;
+				cleanupAllButton.disabled = !hasCleanup;
+			}
+
+			function setDependentControlsDisabled(disabled) {
+				reinitButton.disabled = disabled;
+				addAlertButton.disabled = disabled;
+				preventNextClose.disabled = disabled;
+				if (disabled) {
+					cleanupButton.disabled = true;
+					cleanupAllButton.disabled = true;
+				} else {
+					updateCleanupButtons();
+				}
+			}
+
+			function initializeAlerts() {
+				if (typeof window.CommonUI !== "object" || typeof window.CommonUI.initAlerts !== "function") {
+					addLog("初始化：CommonUI IIFE 未加载");
+					setDependentControlsDisabled(true);
+					return;
+				}
+
+				try {
+					const cleanup = window.CommonUI.initAlerts(alertList);
+					cleanupFunctions.push(cleanup);
+					initCount += 1;
+					addLog(`初始化：第 ${initCount} 次，已绑定 Alert 事件`);
+					setDependentControlsDisabled(false);
+				} catch (error) {
+					addLog(`初始化：${error instanceof Error ? error.message : "发生未知错误"}`);
+					setDependentControlsDisabled(true);
+				}
+			}
+
+			function cleanupOne() {
+				const cleanup = cleanupFunctions.pop();
+				if (!cleanup) {
+					return;
+				}
+
+				try {
+					cleanup();
+					addLog(`清理：剩余 ${cleanupFunctions.length} 次初始化`);
+					updateCleanupButtons();
+				} catch (error) {
+					addLog(`清理：${error instanceof Error ? error.message : "发生未知错误"}`);
+				}
+			}
+
+			function cleanupAll() {
+				while (cleanupFunctions.length > 0) {
+					const cleanup = cleanupFunctions.shift();
+					try {
+						cleanup();
+					} catch (error) {
+						addLog(`清理：${error instanceof Error ? error.message : "发生未知错误"}`);
+					}
+				}
+
+				addLog("清理：已移除监听，剩余 0 次初始化");
+				updateCleanupButtons();
+			}
+
+			function createDynamicAlert() {
+				dynamicAlertIndex += 1;
+
+				const alert = document.createElement("div");
+				alert.className = "c_ui-alert c_ui-alert--info";
+				alert.dataset.cUiAlert = "";
+				alert.setAttribute("role", "status");
+
+				const message = document.createElement("p");
+				message.className = "c_ui-alert__message";
+				message.textContent = `动态信息提示 ${dynamicAlertIndex}`;
+
+				const closeButton = document.createElement("button");
+				closeButton.className = "c_ui-alert__close";
+				closeButton.type = "button";
+				closeButton.dataset.cUiAlertDismiss = "";
+				closeButton.setAttribute("aria-label", "关闭提示");
+				closeButton.textContent = "×";
+
+				alert.append(message, closeButton);
+				alertList.append(alert);
+				addLog(`动态 Alert：已新增 ${dynamicAlertIndex}`);
+			}
+
+			function toggleTheme() {
+				const isDark = document.documentElement.dataset.cUiTheme === "dark";
+				if (isDark) {
+					delete document.documentElement.dataset.cUiTheme;
+					toggleThemeButton.textContent = "切换到暗色";
+					toggleThemeButton.setAttribute("aria-pressed", "false");
+					addLog("主题：已切换到明亮");
+				} else {
+					document.documentElement.dataset.cUiTheme = "dark";
+					toggleThemeButton.textContent = "切换到明亮";
+					toggleThemeButton.setAttribute("aria-pressed", "true");
+					addLog("主题：已切换到暗色");
+				}
+			}
+
+			initButton.addEventListener("click", initializeAlerts);
+			reinitButton.addEventListener("click", initializeAlerts);
+			cleanupButton.addEventListener("click", cleanupOne);
+			cleanupAllButton.addEventListener("click", cleanupAll);
+			addAlertButton.addEventListener("click", createDynamicAlert);
+			toggleThemeButton.addEventListener("click", toggleTheme);
+			clearLogButton.addEventListener("click", () => {
+				alertLog.replaceChildren();
+			});
+
+			alertList.addEventListener("c-ui-alert:close", (event) => {
+				const alert = event.detail.alert;
+				const message = alert.querySelector(".c_ui-alert__message");
+
+				if (preventNextClose.checked) {
+					event.preventDefault();
+					preventNextClose.checked = false;
+					addLog(`关闭：已取消 ${message?.textContent ?? "Alert"}`);
+					return;
+				}
+
+				addLog(`关闭：已移除 ${message?.textContent ?? "Alert"}`);
+			});
+
+			initializeAlerts();
+		</script>
 	</body>
 </html>

@@ -1,0 +1,74 @@
+@charset "UTF-8";
+
+/* CommonUI Alert：定义四种状态、组件变量、布局和关闭按钮样式。 */
+
+@layer c_ui.components {
+	.c_ui-alert {
+		--c_ui-alert-background: var(--c_ui-color-info-subtle);
+		--c_ui-alert-border-color: var(--c_ui-color-info);
+		--c_ui-alert-text-color: var(--c_ui-color-info-text);
+		--c_ui-alert-gap: var(--c_ui-spacing-lg);
+		--c_ui-alert-padding-block: var(--c_ui-spacing-md);
+		--c_ui-alert-padding-inline: var(--c_ui-spacing-lg);
+		--c_ui-alert-radius: var(--c_ui-radius-md);
+		--c_ui-alert-border-width: var(--c_ui-border-width);
+		--c_ui-alert-close-size: 2rem;
+		--c_ui-alert-focus-color: var(--c_ui-color-focus);
+
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: var(--c_ui-alert-gap);
+		padding: var(--c_ui-alert-padding-block) var(--c_ui-alert-padding-inline);
+		border: var(--c_ui-alert-border-width) solid var(--c_ui-alert-border-color);
+		border-radius: var(--c_ui-alert-radius);
+		background-color: var(--c_ui-alert-background);
+		color: var(--c_ui-alert-text-color);
+
+		&--success {
+			--c_ui-alert-background: var(--c_ui-color-success-subtle);
+			--c_ui-alert-border-color: var(--c_ui-color-success);
+			--c_ui-alert-text-color: var(--c_ui-color-success-text);
+		}
+
+		&--warning {
+			--c_ui-alert-background: var(--c_ui-color-warning-subtle);
+			--c_ui-alert-border-color: var(--c_ui-color-warning);
+			--c_ui-alert-text-color: var(--c_ui-color-warning-text);
+		}
+
+		&--danger {
+			--c_ui-alert-background: var(--c_ui-color-danger-subtle);
+			--c_ui-alert-border-color: var(--c_ui-color-danger);
+			--c_ui-alert-text-color: var(--c_ui-color-danger-text);
+		}
+
+		&__message {
+			flex: 1 1 auto;
+			min-width: 0;
+			margin: 0;
+		}
+
+		&__close {
+			display: inline-flex;
+			flex: 0 0 var(--c_ui-alert-close-size);
+			align-items: center;
+			justify-content: center;
+			width: var(--c_ui-alert-close-size);
+			height: var(--c_ui-alert-close-size);
+			padding: 0;
+			border: 0;
+			border-radius: var(--c_ui-radius-sm);
+			background: transparent;
+			color: inherit;
+			font: inherit;
+			line-height: 1;
+			cursor: pointer;
+
+			&:focus-visible {
+				outline: var(--c_ui-border-width-strong) solid var(--c_ui-alert-focus-color);
+				outline-offset: 2px;
+			}
+		}
+	}
+}
