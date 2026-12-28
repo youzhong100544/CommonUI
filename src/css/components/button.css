@@ -1,0 +1,165 @@
+@charset "UTF-8";
+
+/* CommonUI Button：定义基础按钮、视觉变体、尺寸、状态和加载效果。 */
+
+@layer c_ui.components {
+	.c_ui-btn {
+		--c_ui-btn-background: var(--c_ui-color-primary);
+		--c_ui-btn-border-color: var(--c_ui-color-primary);
+		--c_ui-btn-text-color: var(--c_ui-color-primary-text);
+		--c_ui-btn-hover-background: var(--c_ui-color-primary-hover);
+		--c_ui-btn-hover-border-color: var(--c_ui-color-primary-hover);
+		--c_ui-btn-active-background: var(--c_ui-color-primary-active);
+		--c_ui-btn-active-border-color: var(--c_ui-color-primary-active);
+		--c_ui-btn-padding-block: var(--c_ui-spacing-sm);
+		--c_ui-btn-padding-inline: var(--c_ui-spacing-lg);
+		--c_ui-btn-radius: var(--c_ui-radius-md);
+		--c_ui-btn-border-width: var(--c_ui-border-width);
+		--c_ui-btn-font-size: var(--c_ui-font-size-md);
+		--c_ui-btn-line-height: var(--c_ui-line-height-normal);
+		--c_ui-btn-font-weight: var(--c_ui-font-weight-medium);
+		--c_ui-btn-min-height: 2.5rem;
+		--c_ui-btn-focus-color: var(--c_ui-color-focus);
+		--c_ui-btn-spinner-size: 1rem;
+
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--c_ui-spacing-sm);
+		min-height: var(--c_ui-btn-min-height);
+		padding: var(--c_ui-btn-padding-block) var(--c_ui-btn-padding-inline);
+		border: var(--c_ui-btn-border-width) solid var(--c_ui-btn-border-color);
+		border-radius: var(--c_ui-btn-radius);
+		background-color: var(--c_ui-btn-background);
+		color: var(--c_ui-btn-text-color);
+		font-size: var(--c_ui-btn-font-size);
+		font-weight: var(--c_ui-btn-font-weight);
+		line-height: var(--c_ui-btn-line-height);
+		text-align: center;
+		text-decoration: none;
+		vertical-align: middle;
+		cursor: pointer;
+		user-select: none;
+		transition:
+			background-color var(--c_ui-transition-duration-fast) var(--c_ui-transition-easing-standard),
+			border-color var(--c_ui-transition-duration-fast) var(--c_ui-transition-easing-standard),
+			color var(--c_ui-transition-duration-fast) var(--c_ui-transition-easing-standard);
+
+		&:hover:not(:disabled):not(.is-disabled):not([aria-disabled="true"]) {
+			border-color: var(--c_ui-btn-hover-border-color);
+			background-color: var(--c_ui-btn-hover-background);
+		}
+
+		&:active:not(:disabled):not(.is-disabled):not([aria-disabled="true"]) {
+			border-color: var(--c_ui-btn-active-border-color);
+			background-color: var(--c_ui-btn-active-background);
+		}
+
+		&:focus-visible {
+			outline: var(--c_ui-border-width-strong) solid var(--c_ui-btn-focus-color);
+			outline-offset: 2px;
+		}
+
+		&:disabled,
+		&.is-disabled,
+		&[aria-disabled="true"] {
+			border-color: var(--c_ui-color-disabled-background);
+			background-color: var(--c_ui-color-disabled-background);
+			color: var(--c_ui-color-disabled-text);
+			cursor: not-allowed;
+			pointer-events: none;
+		}
+
+		&.c_ui-btn--primary {
+			--c_ui-btn-background: var(--c_ui-color-primary);
+			--c_ui-btn-border-color: var(--c_ui-color-primary);
+			--c_ui-btn-text-color: var(--c_ui-color-primary-text);
+			--c_ui-btn-hover-background: var(--c_ui-color-primary-hover);
+			--c_ui-btn-hover-border-color: var(--c_ui-color-primary-hover);
+			--c_ui-btn-active-background: var(--c_ui-color-primary-active);
+			--c_ui-btn-active-border-color: var(--c_ui-color-primary-active);
+		}
+
+		&.c_ui-btn--secondary {
+			--c_ui-btn-background: var(--c_ui-color-surface);
+			--c_ui-btn-border-color: var(--c_ui-color-border);
+			--c_ui-btn-text-color: var(--c_ui-color-text);
+			--c_ui-btn-hover-background: var(--c_ui-color-surface-subtle);
+			--c_ui-btn-hover-border-color: var(--c_ui-color-border-strong);
+			--c_ui-btn-active-background: color-mix(in srgb, var(--c_ui-color-surface) 90%, var(--c_ui-color-text));
+			--c_ui-btn-active-border-color: var(--c_ui-color-border-strong);
+		}
+
+		&.c_ui-btn--danger {
+			--c_ui-btn-background: var(--c_ui-color-danger);
+			--c_ui-btn-border-color: var(--c_ui-color-danger);
+			--c_ui-btn-text-color: #ffffff;
+			--c_ui-btn-hover-background: color-mix(in srgb, var(--c_ui-color-danger) 90%, #000000);
+			--c_ui-btn-hover-border-color: color-mix(in srgb, var(--c_ui-color-danger) 90%, #000000);
+			--c_ui-btn-active-background: color-mix(in srgb, var(--c_ui-color-danger) 82%, #000000);
+			--c_ui-btn-active-border-color: color-mix(in srgb, var(--c_ui-color-danger) 82%, #000000);
+		}
+
+		&.c_ui-btn--ghost {
+			--c_ui-btn-background: transparent;
+			--c_ui-btn-border-color: transparent;
+			--c_ui-btn-text-color: var(--c_ui-color-primary);
+			--c_ui-btn-hover-background: var(--c_ui-color-primary-subtle);
+			--c_ui-btn-hover-border-color: var(--c_ui-color-primary-subtle);
+			--c_ui-btn-active-background: color-mix(in srgb, var(--c_ui-color-surface) 90%, var(--c_ui-color-text));
+			--c_ui-btn-active-border-color: color-mix(in srgb, var(--c_ui-color-surface) 90%, var(--c_ui-color-text));
+		}
+
+		&.c_ui-btn--sm {
+			--c_ui-btn-padding-block: var(--c_ui-spacing-xs);
+			--c_ui-btn-padding-inline: var(--c_ui-spacing-md);
+			--c_ui-btn-font-size: var(--c_ui-font-size-sm);
+			--c_ui-btn-min-height: 2rem;
+		}
+
+		&.c_ui-btn--lg {
+			--c_ui-btn-padding-block: var(--c_ui-spacing-md);
+			--c_ui-btn-padding-inline: var(--c_ui-spacing-xl);
+			--c_ui-btn-font-size: var(--c_ui-font-size-lg);
+			--c_ui-btn-min-height: 3rem;
+		}
+
+		&.is-block {
+			display: flex;
+			width: 100%;
+		}
+
+		&.is-loading,
+		&[aria-busy="true"] {
+			position: relative;
+			color: transparent;
+			cursor: wait;
+			pointer-events: none;
+
+			&::before {
+				position: absolute;
+				width: var(--c_ui-btn-spinner-size);
+				height: var(--c_ui-btn-spinner-size);
+				border: 2px solid color-mix(in srgb, var(--c_ui-btn-text-color) 35%, transparent);
+				border-top-color: var(--c_ui-btn-text-color);
+				border-radius: var(--c_ui-radius-pill);
+				content: "";
+				animation: c_ui-btn-spin 0.75s linear infinite;
+			}
+		}
+	}
+
+	@keyframes c_ui-btn-spin {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.c_ui-btn.is-loading::before,
+		.c_ui-btn[aria-busy="true"]::before {
+			animation-duration: 0.01ms;
+			animation-iteration-count: 1;
+		}
+	}
+}

@@ -49,17 +49,24 @@ https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nod
 const ROOT = path.resolve(fileURLToPath(new URL(".", import.meta.url)), "..");
 const CSS_ENTRY = path.join(ROOT, "src", "css", "index.css");
 const CSS_OUTPUT = path.join(ROOT, "dist", "css");
+const CSS_TARGETS = {
+	chrome: 100 << 16,
+};
 
 export async function buildCss() {
 	await mkdir(CSS_OUTPUT, { recursive: true });
 
-	const result = bundle({ filename: CSS_ENTRY });
+	const result = bundle({
+		filename: CSS_ENTRY,
+		targets: CSS_TARGETS,
+	});
 	await writeFile(path.join(CSS_OUTPUT, "common_ui.css"), result.code);
 
 	const minified = transform({
 		filename: CSS_ENTRY,
 		code: result.code,
 		minify: true,
+		targets: CSS_TARGETS,
 	});
 	await writeFile(path.join(CSS_OUTPUT, "common_ui.min.css"), minified.code);
 }
