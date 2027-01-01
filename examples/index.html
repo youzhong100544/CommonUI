@@ -101,6 +101,11 @@
 				gap: 0.75rem;
 			}
 
+			.example-switch-list {
+				display: grid;
+				gap: 1.25rem;
+			}
+
 			.example-focus-test {
 				display: flex;
 				align-items: center;
@@ -165,7 +170,7 @@
 			<header class="example-header">
 				<div class="example-header__content">
 					<h1>CommonUI 组件示例</h1>
-					<p>本页面展示 CommonUI 的纯 CSS Button、Card、表单控件和 Badge，并使用 IIFE 构建产物验证 Alert。</p>
+					<p>本页面展示 CommonUI 的纯 CSS Button、Card、表单控件、Badge 和 Switch，并使用 IIFE 构建产物验证 Alert。</p>
 				</div>
 				<button id="toggle-theme" class="c_ui-btn c_ui-btn--secondary" type="button" aria-pressed="false">切换到暗色</button>
 			</header>
@@ -429,6 +434,81 @@
 						</span>
 						<span class="c_ui-badge c_ui-badge--danger">3</span>
 						<span class="c_ui-badge c_ui-badge--warning c_ui-badge--sm">99+</span>
+					</div>
+				</div>
+			</section>
+
+			<section class="example-section" aria-labelledby="switches-title">
+				<div class="example-section__header">
+					<h2 id="switches-title">Switch 开关</h2>
+				</div>
+
+				<div class="example-switch-list">
+					<div class="c_ui-switch c_ui-switch--sm">
+						<input id="switch-email" class="c_ui-switch__input" type="checkbox" role="switch" aria-describedby="switch-email-description" checked />
+						<div class="c_ui-switch__body">
+							<label class="c_ui-switch__label" for="switch-email">
+								<span class="c_ui-switch__track" aria-hidden="true"></span>
+								<span>邮件通知（小尺寸）</span>
+							</label>
+							<p id="switch-email-description" class="c_ui-switch__description">接收账户与安全相关邮件。</p>
+						</div>
+					</div>
+
+					<div class="c_ui-switch">
+						<input id="switch-browser" class="c_ui-switch__input" type="checkbox" role="switch" />
+						<div class="c_ui-switch__body">
+							<label class="c_ui-switch__label" for="switch-browser">
+								<span class="c_ui-switch__track" aria-hidden="true"></span>
+								<span>浏览器通知（默认尺寸）</span>
+							</label>
+						</div>
+					</div>
+
+					<div class="c_ui-switch c_ui-switch--lg">
+						<input id="switch-maintenance" class="c_ui-switch__input" type="checkbox" role="switch" aria-describedby="switch-maintenance-description" checked />
+						<div class="c_ui-switch__body">
+							<label class="c_ui-switch__label" for="switch-maintenance">
+								<span class="c_ui-switch__track" aria-hidden="true"></span>
+								<span>维护模式（大尺寸）</span>
+							</label>
+							<p id="switch-maintenance-description" class="c_ui-switch__description">启用后访客将无法访问站点。</p>
+						</div>
+					</div>
+
+					<div class="c_ui-switch">
+						<input id="switch-locked" class="c_ui-switch__input" type="checkbox" role="switch" checked disabled />
+						<div class="c_ui-switch__body">
+							<label class="c_ui-switch__label" for="switch-locked">
+								<span class="c_ui-switch__track" aria-hidden="true"></span>
+								<span>受策略管理（禁用）</span>
+							</label>
+						</div>
+					</div>
+				</div>
+
+				<div class="example-group">
+					<h3>文字方向</h3>
+					<div class="example-switch-list">
+						<div class="c_ui-switch" dir="ltr">
+							<input id="switch-direction-ltr" class="c_ui-switch__input" type="checkbox" role="switch" checked />
+							<div class="c_ui-switch__body">
+								<label class="c_ui-switch__label" for="switch-direction-ltr">
+									<span class="c_ui-switch__track" aria-hidden="true"></span>
+									<span>LTR（从左到右）</span>
+								</label>
+							</div>
+						</div>
+
+						<div class="c_ui-switch" dir="rtl">
+							<input id="switch-direction-rtl" class="c_ui-switch__input" type="checkbox" role="switch" checked />
+							<div class="c_ui-switch__body">
+								<label class="c_ui-switch__label" for="switch-direction-rtl">
+									<span class="c_ui-switch__track" aria-hidden="true"></span>
+									<span>RTL（从右到左）</span>
+								</label>
+							</div>
+						</div>
 					</div>
 				</div>
 			</section>

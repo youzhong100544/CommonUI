@@ -1,0 +1,139 @@
+@charset "UTF-8";
+
+/* CommonUI Switch：通过原生 Checkbox 状态驱动开关外观，保留语义、键盘行为和标签关联。 */
+
+@layer c_ui.components {
+	.c_ui-switch {
+		--c_ui-switch-track-width: 2.5rem;
+		--c_ui-switch-track-height: 1.5rem;
+		--c_ui-switch-thumb-size: 1.125rem;
+		--c_ui-switch-thumb-offset: 0.1875rem;
+		--c_ui-switch-thumb-translate: 1rem;
+		--c_ui-switch-track-background: var(--c_ui-color-surface-subtle);
+		--c_ui-switch-track-border-color: var(--c_ui-color-border);
+		--c_ui-switch-thumb-background: var(--c_ui-color-surface);
+
+		position: relative;
+		display: flex;
+		align-items: flex-start;
+		gap: var(--c_ui-spacing-sm);
+		min-width: 0;
+	}
+
+	/* 开关逻辑：视觉隐藏原生 Checkbox，但保留键盘焦点和辅助技术访问。 */
+	.c_ui-switch__input {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+		clip-path: inset(50%);
+	}
+
+	.c_ui-switch__body {
+		display: flex;
+		flex-direction: column;
+		gap: var(--c_ui-spacing-xs);
+		min-width: 0;
+	}
+
+	.c_ui-switch__label {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--c_ui-spacing-sm);
+		color: var(--c_ui-color-text);
+		font-size: var(--c_ui-font-size-md);
+		line-height: var(--c_ui-line-height-normal);
+		cursor: pointer;
+	}
+
+	.c_ui-switch__track {
+		position: relative;
+		flex: none;
+		inline-size: var(--c_ui-switch-track-width);
+		block-size: var(--c_ui-switch-track-height);
+		border: var(--c_ui-border-width) solid var(--c_ui-switch-track-border-color);
+		border-radius: var(--c_ui-radius-pill);
+		background-color: var(--c_ui-switch-track-background);
+		transition:
+			background-color var(--c_ui-transition-duration-fast) var(--c_ui-transition-easing-standard),
+			border-color var(--c_ui-transition-duration-fast) var(--c_ui-transition-easing-standard);
+
+		/* LTR/RTL 共用逻辑：inline-start 在 LTR 是左侧，在 RTL 是右侧。 */
+		&::before {
+			position: absolute;
+			inset-block-start: 50%;
+			inset-inline-start: var(--c_ui-switch-thumb-offset);
+			width: var(--c_ui-switch-thumb-size);
+			height: var(--c_ui-switch-thumb-size);
+			border-radius: var(--c_ui-radius-pill);
+			background-color: var(--c_ui-switch-thumb-background);
+			box-shadow: var(--c_ui-shadow-sm);
+			content: "";
+			transform: translateY(-50%);
+			transition: inset-inline-start var(--c_ui-transition-duration-fast) var(--c_ui-transition-easing-standard);
+		}
+	}
+
+	/* 开关状态逻辑：原生 input:checked 驱动开启样式和滑块位移。 */
+	.c_ui-switch__input:checked + .c_ui-switch__body .c_ui-switch__track {
+		--c_ui-switch-track-background: var(--c_ui-color-primary);
+		--c_ui-switch-track-border-color: var(--c_ui-color-primary);
+
+		&::before {
+			/* 移向 inline-end：LTR 向右，RTL 向左；无需分别编写方向规则。 */
+			inset-inline-start: calc(var(--c_ui-switch-thumb-offset) + var(--c_ui-switch-thumb-translate));
+		}
+	}
+
+	/* 开关焦点逻辑：原生 input 获得键盘可见焦点时，在可见轨道上显示轮廓。 */
+	.c_ui-switch__input:focus-visible + .c_ui-switch__body .c_ui-switch__track {
+		outline: var(--c_ui-border-width-strong) solid var(--c_ui-color-focus);
+		outline-offset: 2px;
+	}
+
+	/* 开关禁用逻辑：遵循原生 input:disabled 状态并弱化可见控件。 */
+	.c_ui-switch__input:disabled + .c_ui-switch__body .c_ui-switch__label {
+		color: var(--c_ui-color-disabled-text);
+		cursor: not-allowed;
+	}
+
+	.c_ui-switch__input:disabled + .c_ui-switch__body .c_ui-switch__track {
+		cursor: not-allowed;
+		opacity: 0.65;
+	}
+
+	.c_ui-switch__description {
+		margin: 0;
+		color: var(--c_ui-color-text-secondary);
+		font-size: var(--c_ui-font-size-sm);
+		line-height: var(--c_ui-line-height-normal);
+		cursor: default;
+	}
+
+	.c_ui-switch.c_ui-switch--sm {
+		--c_ui-switch-track-width: 2rem;
+		--c_ui-switch-track-height: 1.25rem;
+		--c_ui-switch-thumb-size: 0.875rem;
+		--c_ui-switch-thumb-translate: 0.75rem;
+	}
+
+	.c_ui-switch.c_ui-switch--lg {
+		--c_ui-switch-track-width: 3rem;
+		--c_ui-switch-track-height: 1.75rem;
+		--c_ui-switch-thumb-size: 1.375rem;
+		--c_ui-switch-thumb-translate: 1.25rem;
+	}
+
+	/* 用户系统或浏览器偏好减少动态效果时，缩短开关过渡以减少动画干扰。 */
+	@media (prefers-reduced-motion: reduce) {
+		.c_ui-switch__track,
+		.c_ui-switch__track::before {
+			transition-duration: 0.01ms;
+		}
+	}
+}
