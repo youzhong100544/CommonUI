@@ -94,6 +94,13 @@
 				gap: 1.5rem;
 			}
 
+			.example-badge-row {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 0.75rem;
+			}
+
 			.example-focus-test {
 				display: flex;
 				align-items: center;
@@ -158,7 +165,7 @@
 			<header class="example-header">
 				<div class="example-header__content">
 					<h1>CommonUI 组件示例</h1>
-					<p>本页面展示 CommonUI 的纯 CSS Button、Card 和表单控件，并使用 IIFE 构建产物验证 Alert。</p>
+					<p>本页面展示 CommonUI 的纯 CSS Button、Card、表单控件和 Badge，并使用 IIFE 构建产物验证 Alert。</p>
 				</div>
 				<button id="toggle-theme" class="c_ui-btn c_ui-btn--secondary" type="button" aria-pressed="false">切换到暗色</button>
 			</header>
@@ -392,6 +399,37 @@
 							</div>
 						</div>
 					</fieldset>
+				</div>
+			</section>
+
+			<section class="example-section" aria-labelledby="badges-title">
+				<div class="example-section__header">
+					<h2 id="badges-title">Badge 状态徽标</h2>
+				</div>
+
+				<div class="example-group">
+					<h3>语义状态</h3>
+					<div class="example-badge-row">
+						<span class="c_ui-badge">默认</span>
+						<span class="c_ui-badge c_ui-badge--primary">进行中</span>
+						<span class="c_ui-badge c_ui-badge--success">已完成</span>
+						<span class="c_ui-badge c_ui-badge--warning">待审核</span>
+						<span class="c_ui-badge c_ui-badge--danger">失败</span>
+						<span class="c_ui-badge c_ui-badge--info">提示</span>
+					</div>
+				</div>
+
+				<div class="example-group">
+					<h3>尺寸、数字和状态圆点</h3>
+					<div class="example-badge-row">
+						<span class="c_ui-badge c_ui-badge--success c_ui-badge--sm">在线</span>
+						<span class="c_ui-badge c_ui-badge--primary">
+							<span class="c_ui-badge__dot" aria-hidden="true"></span>
+							处理中
+						</span>
+						<span class="c_ui-badge c_ui-badge--danger">3</span>
+						<span class="c_ui-badge c_ui-badge--warning c_ui-badge--sm">99+</span>
+					</div>
 				</div>
 			</section>
 

@@ -1,0 +1,72 @@
+@charset "UTF-8";
+
+/* CommonUI Badge：定义静态状态徽标、语义颜色、尺寸和可选状态圆点。 */
+
+@layer c_ui.components {
+	.c_ui-badge {
+		--c_ui-badge-background: var(--c_ui-color-surface-subtle);
+		--c_ui-badge-text-color: var(--c_ui-color-text-secondary);
+		--c_ui-badge-padding-block: var(--c_ui-spacing-xs);
+		--c_ui-badge-padding-inline: var(--c_ui-spacing-sm);
+		--c_ui-badge-font-size: var(--c_ui-font-size-sm);
+		--c_ui-badge-gap: var(--c_ui-spacing-xs);
+		--c_ui-badge-dot-size: 0.375rem;
+		--c_ui-badge-radius: var(--c_ui-radius-pill);
+
+		display: inline-flex;
+		align-items: center;
+		gap: var(--c_ui-badge-gap);
+		max-width: 100%;
+		padding: var(--c_ui-badge-padding-block) var(--c_ui-badge-padding-inline);
+		border-radius: var(--c_ui-badge-radius);
+		background-color: var(--c_ui-badge-background);
+		color: var(--c_ui-badge-text-color);
+		font-size: var(--c_ui-badge-font-size);
+		font-weight: var(--c_ui-font-weight-medium);
+		line-height: var(--c_ui-line-height-tight);
+		text-align: center;
+		vertical-align: middle;
+		white-space: nowrap;
+		cursor: default;
+
+		&.c_ui-badge--primary {
+			--c_ui-badge-background: var(--c_ui-color-primary-subtle);
+			--c_ui-badge-text-color: var(--c_ui-color-primary);
+		}
+
+		&.c_ui-badge--success {
+			--c_ui-badge-background: var(--c_ui-color-success-subtle);
+			--c_ui-badge-text-color: var(--c_ui-color-success-text);
+		}
+
+		&.c_ui-badge--warning {
+			--c_ui-badge-background: var(--c_ui-color-warning-subtle);
+			--c_ui-badge-text-color: var(--c_ui-color-warning-text);
+		}
+
+		&.c_ui-badge--danger {
+			--c_ui-badge-background: var(--c_ui-color-danger-subtle);
+			--c_ui-badge-text-color: var(--c_ui-color-danger-text);
+		}
+
+		&.c_ui-badge--info {
+			--c_ui-badge-background: var(--c_ui-color-info-subtle);
+			--c_ui-badge-text-color: var(--c_ui-color-info-text);
+		}
+
+		&.c_ui-badge--sm {
+			--c_ui-badge-padding-block: 0.125rem;
+			--c_ui-badge-padding-inline: var(--c_ui-spacing-xs);
+			--c_ui-badge-font-size: var(--c_ui-font-size-xs);
+			--c_ui-badge-dot-size: 0.3125rem;
+		}
+	}
+
+	.c_ui-badge__dot {
+		flex: none;
+		inline-size: var(--c_ui-badge-dot-size);
+		block-size: var(--c_ui-badge-dot-size);
+		border-radius: var(--c_ui-radius-pill);
+		background-color: currentColor;
+	}
+}
