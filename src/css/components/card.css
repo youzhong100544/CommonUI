@@ -1,0 +1,96 @@
+@charset "UTF-8";
+
+/* CommonUI Card：定义基础容器、三种视觉类型和可选内容区域。 */
+
+@layer c_ui.components {
+	.c_ui-card {
+		/* 默认样式：使用表面背景，不显示边框和阴影。 */
+		--c_ui-card-background: var(--c_ui-color-surface);
+		--c_ui-card-border-color: transparent;
+		--c_ui-card-text-color: var(--c_ui-color-text);
+		--c_ui-card-radius: var(--c_ui-radius-lg);
+		--c_ui-card-border-width: 0;
+		--c_ui-card-shadow: none;
+		--c_ui-card-padding: var(--c_ui-spacing-lg);
+		--c_ui-card-gap: var(--c_ui-spacing-lg);
+
+		width: 100%;
+		padding: var(--c_ui-card-padding);
+		border: var(--c_ui-card-border-width) solid var(--c_ui-card-border-color);
+		border-radius: var(--c_ui-card-radius);
+		background-color: var(--c_ui-card-background);
+		color: var(--c_ui-card-text-color);
+		box-shadow: var(--c_ui-card-shadow);
+
+		&.c_ui-card--outlined {
+			/* Outlined 样式：显示主题边框，不添加阴影。 */
+			--c_ui-card-border-color: var(--c_ui-color-border);
+			--c_ui-card-border-width: var(--c_ui-border-width);
+		}
+
+		&.c_ui-card--elevated {
+			/* Elevated 样式：添加中等阴影，不显示边框。 */
+			--c_ui-card-shadow: var(--c_ui-shadow-md);
+		}
+	}
+
+	.c_ui-card__header {
+		display: flex;
+		flex-direction: column;
+		gap: var(--c_ui-spacing-xs);
+	}
+
+	.c_ui-card__header,
+	.c_ui-card__body,
+	.c_ui-card__footer {
+		&:not(:last-child) {
+			margin-bottom: var(--c_ui-card-gap);
+		}
+	}
+
+	.c_ui-card__body {
+		line-height: var(--c_ui-line-height-normal);
+
+		p {
+			margin: 0;
+		}
+
+		p + p {
+			margin-top: var(--c_ui-spacing-md);
+		}
+	}
+
+	.c_ui-card__footer {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: var(--c_ui-card-gap);
+		color: var(--c_ui-color-text-secondary);
+		font-size: var(--c_ui-font-size-sm);
+	}
+
+	.c_ui-card__title {
+		margin: 0;
+		font-size: var(--c_ui-font-size-lg);
+		font-weight: var(--c_ui-font-weight-semibold);
+		line-height: var(--c_ui-line-height-tight);
+	}
+
+	.c_ui-card__subtitle {
+		margin: 0;
+		color: var(--c_ui-color-text-secondary);
+		font-size: var(--c_ui-font-size-sm);
+		line-height: var(--c_ui-line-height-normal);
+	}
+
+	.c_ui-card__actions {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		flex-wrap: wrap;
+		gap: var(--c_ui-spacing-sm);
+		margin-left: auto;
+	}
+}

@@ -76,6 +76,12 @@
 				gap: 0.75rem;
 			}
 
+			.example-card-grid {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 1.5rem;
+			}
+
 			.example-focus-test {
 				display: flex;
 				align-items: center;
@@ -111,6 +117,18 @@
 
 				.example-section {
 					padding: 1rem;
+				}
+			}
+
+			@media (max-width: 960px) {
+				.example-card-grid {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+			}
+
+			@media (max-width: 640px) {
+				.example-card-grid {
+					grid-template-columns: 1fr;
 				}
 			}
 		</style>
@@ -188,6 +206,47 @@
 						<p class="c_ui-alert__message">危险提示：操作失败，请重试。</p>
 						<button class="c_ui-alert__close" type="button" data-c-ui-alert-dismiss aria-label="关闭提示">×</button>
 					</div>
+				</div>
+			</section>
+
+			<section class="example-section" aria-labelledby="cards-title">
+				<div class="example-section__header">
+					<h2 id="cards-title">Card 组件</h2>
+				</div>
+
+				<div class="example-card-grid">
+					<article class="c_ui-card">
+						<div class="c_ui-card__body">
+							<p>默认 Card，只包含正文区域。</p>
+						</div>
+					</article>
+
+					<article class="c_ui-card c_ui-card--outlined">
+						<header class="c_ui-card__header">
+							<h3 class="c_ui-card__title">Outlined Card</h3>
+							<p class="c_ui-card__subtitle">带边框的卡片</p>
+						</header>
+						<div class="c_ui-card__body">
+							<p>该 Card 包含标题、副标题和正文。</p>
+						</div>
+					</article>
+
+					<article class="c_ui-card c_ui-card--elevated">
+						<header class="c_ui-card__header">
+							<h3 class="c_ui-card__title">Elevated Card</h3>
+							<p class="c_ui-card__subtitle">带阴影的完整卡片</p>
+						</header>
+						<div class="c_ui-card__body">
+							<p>该 Card 展示完整的 header、body、footer 和 actions 区域。</p>
+						</div>
+						<footer class="c_ui-card__footer">
+							<span>更新时间：今天</span>
+							<div class="c_ui-card__actions">
+								<button class="c_ui-btn c_ui-btn--secondary c_ui-btn--sm" type="button">取消</button>
+								<button class="c_ui-btn c_ui-btn--primary c_ui-btn--sm" type="button">确认</button>
+							</div>
+						</footer>
+					</article>
 				</div>
 			</section>
 
