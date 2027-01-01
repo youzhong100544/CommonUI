@@ -82,6 +82,12 @@
 				gap: 1.5rem;
 			}
 
+			.example-form-grid {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 1.5rem;
+			}
+
 			.example-focus-test {
 				display: flex;
 				align-items: center;
@@ -130,6 +136,10 @@
 				.example-card-grid {
 					grid-template-columns: 1fr;
 				}
+
+				.example-form-grid {
+					grid-template-columns: 1fr;
+				}
 			}
 		</style>
 	</head>
@@ -138,7 +148,7 @@
 			<header class="example-header">
 				<div class="example-header__content">
 					<h1>CommonUI 组件示例</h1>
-					<p>本页面使用 IIFE 构建产物验证 Alert，并展示纯 CSS Button 的变体和状态。</p>
+					<p>本页面展示 CommonUI 的纯 CSS Button、Card 和表单控件，并使用 IIFE 构建产物验证 Alert。</p>
 				</div>
 				<button id="toggle-theme" class="c_ui-btn c_ui-btn--secondary" type="button" aria-pressed="false">切换到暗色</button>
 			</header>
@@ -247,6 +257,55 @@
 							</div>
 						</footer>
 					</article>
+				</div>
+			</section>
+
+			<section class="example-section" aria-labelledby="form-controls-title">
+				<div class="example-section__header">
+					<h2 id="form-controls-title">表单基础控件</h2>
+				</div>
+
+				<div class="example-form-grid">
+					<div class="c_ui-form-field">
+						<label class="c_ui-form-field__label" for="form-display-name">显示名称（小尺寸）</label>
+						<input id="form-display-name" class="c_ui-input c_ui-input--sm" type="text" placeholder="请输入显示名称" aria-describedby="form-display-name-help" />
+						<p id="form-display-name-help" class="c_ui-form-field__help">该名称会显示在个人资料中。</p>
+					</div>
+
+					<div class="c_ui-form-field">
+						<label class="c_ui-form-field__label" for="form-email">电子邮箱（默认尺寸）</label>
+						<input id="form-email" class="c_ui-input" type="email" placeholder="name@example.com" />
+					</div>
+
+					<div class="c_ui-form-field">
+						<label class="c_ui-form-field__label" for="form-role">角色（大尺寸）</label>
+						<select id="form-role" class="c_ui-select c_ui-select--lg">
+							<option value="">请选择角色</option>
+							<option value="editor">编辑者</option>
+							<option value="admin">管理员</option>
+						</select>
+					</div>
+
+					<div class="c_ui-form-field">
+						<label class="c_ui-form-field__label" for="form-bio">个人简介（小尺寸）</label>
+						<textarea id="form-bio" class="c_ui-textarea c_ui-textarea--sm" rows="4" placeholder="简单介绍一下自己"></textarea>
+					</div>
+
+					<div class="c_ui-form-field">
+						<label class="c_ui-form-field__label" for="form-readonly">只读字段</label>
+						<input id="form-readonly" class="c_ui-input" type="text" value="不可编辑的值" readonly />
+					</div>
+
+					<div class="c_ui-form-field">
+						<label class="c_ui-form-field__label" for="form-disabled">禁用字段</label>
+						<input id="form-disabled" class="c_ui-input" type="text" value="当前不可用" disabled />
+					</div>
+
+					<div class="c_ui-form-field">
+						<label class="c_ui-form-field__label" for="form-invalid">错误状态</label>
+						<input id="form-invalid" class="c_ui-input" type="text" value="无效的内容" aria-invalid="true" aria-describedby="form-invalid-error" />
+						<p id="form-invalid-error" class="c_ui-form-field__error">请检查该字段的内容。</p>
+					</div>
 				</div>
 			</section>
 

@@ -1,0 +1,150 @@
+@charset "UTF-8";
+
+/* CommonUI 表单控件：定义字段布局、原生控件外观、尺寸和状态。 */
+
+@layer c_ui.components {
+	.c_ui-form-field {
+		display: flex;
+		flex-direction: column;
+		gap: var(--c_ui-spacing-sm);
+	}
+
+	.c_ui-form-field__label {
+		color: var(--c_ui-color-text);
+		font-size: var(--c_ui-font-size-sm);
+		font-weight: var(--c_ui-font-weight-medium);
+		line-height: var(--c_ui-line-height-normal);
+	}
+
+	.c_ui-form-field__help,
+	.c_ui-form-field__error {
+		margin: 0;
+		font-size: var(--c_ui-font-size-sm);
+		line-height: var(--c_ui-line-height-normal);
+	}
+
+	.c_ui-form-field__help {
+		color: var(--c_ui-color-text-secondary);
+	}
+
+	.c_ui-form-field__error {
+		color: var(--c_ui-color-danger-text);
+	}
+
+	.c_ui-input,
+	.c_ui-textarea,
+	.c_ui-select {
+		--c_ui-form-control-background: var(--c_ui-color-surface);
+		--c_ui-form-control-border-color: var(--c_ui-color-border);
+		--c_ui-form-control-text-color: var(--c_ui-color-text);
+		--c_ui-form-control-placeholder-color: var(--c_ui-color-text-muted);
+		--c_ui-form-control-radius: var(--c_ui-radius-md);
+		--c_ui-form-control-border-width: var(--c_ui-border-width);
+		--c_ui-form-control-padding-block: var(--c_ui-spacing-sm);
+		--c_ui-form-control-padding-inline: var(--c_ui-spacing-md);
+		--c_ui-form-control-font-size: var(--c_ui-font-size-md);
+		--c_ui-form-control-line-height: var(--c_ui-line-height-normal);
+		--c_ui-form-control-min-height: 2.5rem;
+		--c_ui-form-control-focus-color: var(--c_ui-color-focus);
+
+		display: block;
+		width: 100%;
+		min-width: 0;
+		padding: var(--c_ui-form-control-padding-block) var(--c_ui-form-control-padding-inline);
+		border: var(--c_ui-form-control-border-width) solid var(--c_ui-form-control-border-color);
+		border-radius: var(--c_ui-form-control-radius);
+		background-color: var(--c_ui-form-control-background);
+		color: var(--c_ui-form-control-text-color);
+		font-size: var(--c_ui-form-control-font-size);
+		line-height: var(--c_ui-form-control-line-height);
+
+		&:hover:not(:disabled):not([aria-invalid="true"]):not(:focus-visible) {
+			--c_ui-form-control-border-color: var(--c_ui-color-border-strong);
+		}
+
+		&:focus-visible {
+			--c_ui-form-control-border-color: var(--c_ui-form-control-focus-color);
+		}
+
+		&:disabled {
+			--c_ui-form-control-background: var(--c_ui-color-disabled-background);
+			--c_ui-form-control-border-color: var(--c_ui-color-disabled-background);
+			--c_ui-form-control-text-color: var(--c_ui-color-disabled-text);
+
+			cursor: not-allowed;
+		}
+
+		&[aria-invalid="true"] {
+			--c_ui-form-control-border-color: var(--c_ui-color-danger);
+			--c_ui-form-control-focus-color: var(--c_ui-color-danger);
+
+			&:focus-visible {
+				outline-color: var(--c_ui-color-danger);
+			}
+		}
+	}
+
+	.c_ui-input.c_ui-input--sm,
+	.c_ui-textarea.c_ui-textarea--sm,
+	.c_ui-select.c_ui-select--sm {
+		--c_ui-form-control-padding-block: var(--c_ui-spacing-xs);
+		--c_ui-form-control-padding-inline: var(--c_ui-spacing-md);
+		--c_ui-form-control-font-size: var(--c_ui-font-size-sm);
+	}
+
+	.c_ui-input.c_ui-input--lg,
+	.c_ui-textarea.c_ui-textarea--lg,
+	.c_ui-select.c_ui-select--lg {
+		--c_ui-form-control-padding-block: var(--c_ui-spacing-md);
+		--c_ui-form-control-padding-inline: var(--c_ui-spacing-xl);
+		--c_ui-form-control-font-size: var(--c_ui-font-size-lg);
+	}
+
+	.c_ui-input.c_ui-input--sm,
+	.c_ui-select.c_ui-select--sm {
+		--c_ui-form-control-min-height: 2rem;
+	}
+
+	.c_ui-input.c_ui-input--lg,
+	.c_ui-select.c_ui-select--lg {
+		--c_ui-form-control-min-height: 3rem;
+	}
+
+	.c_ui-input,
+	.c_ui-select {
+		min-height: var(--c_ui-form-control-min-height);
+	}
+
+	.c_ui-input {
+		&::placeholder {
+			color: var(--c_ui-form-control-placeholder-color);
+			opacity: 1;
+		}
+	}
+
+	.c_ui-input:read-only:not(:disabled),
+	.c_ui-textarea:read-only:not(:disabled) {
+		--c_ui-form-control-background: var(--c_ui-color-surface-subtle);
+
+		cursor: text;
+	}
+
+	.c_ui-textarea {
+		--c_ui-form-control-min-height: 6rem;
+
+		min-height: var(--c_ui-form-control-min-height);
+		resize: vertical;
+	}
+
+	.c_ui-textarea.c_ui-textarea--sm {
+		--c_ui-form-control-min-height: 5rem;
+	}
+
+	.c_ui-textarea.c_ui-textarea--lg {
+		--c_ui-form-control-min-height: 8rem;
+	}
+
+	.c_ui-select {
+		cursor: pointer;
+	}
+}
