@@ -88,6 +88,12 @@
 				gap: 1.5rem;
 			}
 
+			.example-choice-grid {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 1.5rem;
+			}
+
 			.example-focus-test {
 				display: flex;
 				align-items: center;
@@ -138,6 +144,10 @@
 				}
 
 				.example-form-grid {
+					grid-template-columns: 1fr;
+				}
+
+				.example-choice-grid {
 					grid-template-columns: 1fr;
 				}
 			}
@@ -309,6 +319,82 @@
 				</div>
 			</section>
 
+			<section class="example-section" aria-labelledby="choice-controls-title">
+				<div class="example-section__header">
+					<h2 id="choice-controls-title">Checkbox / Radio</h2>
+				</div>
+
+				<div class="example-choice-grid">
+					<fieldset class="c_ui-choice-group" aria-describedby="notification-choice-help">
+						<legend class="c_ui-choice-group__legend">通知偏好（Checkbox）</legend>
+						<p id="notification-choice-help" class="c_ui-choice-group__help">可以同时选择多个通知方式。</p>
+
+						<div class="c_ui-choice">
+							<input id="choice-email" class="c_ui-checkbox c_ui-checkbox--sm" type="checkbox" checked />
+							<div class="c_ui-choice__content">
+								<label class="c_ui-choice__label" for="choice-email">邮件通知（小尺寸）</label>
+								<p class="c_ui-choice__help">接收账户与安全相关邮件。</p>
+							</div>
+						</div>
+
+						<div class="c_ui-choice">
+							<input id="choice-browser" class="c_ui-checkbox" type="checkbox" />
+							<div class="c_ui-choice__content">
+								<label class="c_ui-choice__label" for="choice-browser">浏览器通知（默认尺寸）</label>
+							</div>
+						</div>
+
+						<div class="c_ui-choice">
+							<input id="choice-indeterminate" class="c_ui-checkbox c_ui-checkbox--lg" type="checkbox" />
+							<div class="c_ui-choice__content">
+								<label class="c_ui-choice__label" for="choice-indeterminate">部分选中（大尺寸）</label>
+								<p class="c_ui-choice__help">indeterminate 由页面通过原生 DOM 属性设置。</p>
+							</div>
+						</div>
+
+						<div class="c_ui-choice">
+							<input id="choice-disabled" class="c_ui-checkbox" type="checkbox" disabled />
+							<div class="c_ui-choice__content">
+								<label class="c_ui-choice__label" for="choice-disabled">暂不可用</label>
+							</div>
+						</div>
+					</fieldset>
+
+					<fieldset class="c_ui-choice-group" aria-describedby="role-choice-help">
+						<legend class="c_ui-choice-group__legend">默认角色（Radio）</legend>
+						<p id="role-choice-help" class="c_ui-choice-group__help">Radio 使用相同的 name 实现原生互斥选择。</p>
+
+						<div class="c_ui-choice">
+							<input id="choice-role-editor" class="c_ui-radio c_ui-radio--sm" type="radio" name="default-role" value="editor" />
+							<div class="c_ui-choice__content">
+								<label class="c_ui-choice__label" for="choice-role-editor">编辑者（小尺寸）</label>
+							</div>
+						</div>
+
+						<div class="c_ui-choice">
+							<input id="choice-role-author" class="c_ui-radio" type="radio" name="default-role" value="author" checked />
+							<div class="c_ui-choice__content">
+								<label class="c_ui-choice__label" for="choice-role-author">作者（默认尺寸）</label>
+							</div>
+						</div>
+
+						<div class="c_ui-choice">
+							<input id="choice-role-admin" class="c_ui-radio c_ui-radio--lg" type="radio" name="default-role" value="admin" />
+							<div class="c_ui-choice__content">
+								<label class="c_ui-choice__label" for="choice-role-admin">管理员（大尺寸）</label>
+							</div>
+						</div>
+
+						<div class="c_ui-choice">
+							<input id="choice-role-disabled" class="c_ui-radio" type="radio" name="disabled-role" value="disabled" disabled />
+							<div class="c_ui-choice__content">
+								<label class="c_ui-choice__label" for="choice-role-disabled">暂不可用</label>
+							</div>
+						</div>
+					</fieldset>
+				</div>
+			</section>
+
 			<section class="example-section" aria-labelledby="operations-title">
 				<div class="example-section__header">
 					<h2 id="operations-title">Alert 交互验证</h2>
@@ -366,6 +452,7 @@
 			const toggleThemeButton = document.querySelector("#toggle-theme");
 			const clearLogButton = document.querySelector("#clear-log");
 			const preventNextClose = document.querySelector("#prevent-next-close");
+			document.querySelector("#choice-indeterminate").indeterminate = true;
 
 			const cleanupFunctions = [];
 			let initCount = 0;

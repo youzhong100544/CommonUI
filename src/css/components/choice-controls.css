@@ -1,0 +1,92 @@
+@charset "UTF-8";
+
+/* CommonUI 选择控件：保留原生 Checkbox/Radio 外观与行为，统一主题色、尺寸和分组布局。 */
+
+@layer c_ui.components {
+	.c_ui-choice-group {
+		display: grid;
+		gap: var(--c_ui-spacing-md);
+		min-inline-size: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	.c_ui-choice-group__legend {
+		color: var(--c_ui-color-text);
+		font-size: var(--c_ui-font-size-md);
+		font-weight: var(--c_ui-font-weight-semibold);
+		line-height: var(--c_ui-line-height-normal);
+	}
+
+	.c_ui-choice-group__help,
+	.c_ui-choice__help {
+		margin: 0;
+		color: var(--c_ui-color-text-secondary);
+		font-size: var(--c_ui-font-size-sm);
+		line-height: var(--c_ui-line-height-normal);
+		cursor: default;
+	}
+
+	.c_ui-choice {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--c_ui-spacing-sm);
+		min-width: 0;
+	}
+
+	.c_ui-checkbox,
+	.c_ui-radio {
+		--c_ui-choice-control-size: 1rem;
+
+		flex: none;
+		inline-size: var(--c_ui-choice-control-size);
+		block-size: var(--c_ui-choice-control-size);
+		/* 调整顶部偏移，使控件中心与标签首行文字的中心对齐。 */
+		margin-block: 0.25rem 0;
+		margin-inline: 0;
+		accent-color: var(--c_ui-color-primary);
+		cursor: pointer;
+	}
+
+	.c_ui-checkbox.c_ui-checkbox--sm,
+	.c_ui-radio.c_ui-radio--sm {
+		--c_ui-choice-control-size: 0.875rem;
+
+		/* 小尺寸控件比标签首行矮，增加偏移以保持垂直居中。 */
+		margin-block-start: 0.3125rem;
+	}
+
+	.c_ui-checkbox.c_ui-checkbox--lg,
+	.c_ui-radio.c_ui-radio--lg {
+		--c_ui-choice-control-size: 1.25rem;
+
+		/* 大尺寸控件高度更接近标签行高，减小顶部偏移。 */
+		margin-block-start: 0.125rem;
+	}
+
+	.c_ui-choice__content {
+		display: flex;
+		flex-direction: column;
+		gap: var(--c_ui-spacing-xs);
+		min-width: 0;
+	}
+
+	.c_ui-choice__label {
+		color: var(--c_ui-color-text);
+		font-size: var(--c_ui-font-size-md);
+		line-height: var(--c_ui-line-height-normal);
+		cursor: pointer;
+	}
+
+	.c_ui-checkbox:disabled,
+	.c_ui-radio:disabled {
+		cursor: not-allowed;
+	}
+
+	.c_ui-checkbox:disabled + .c_ui-choice__content .c_ui-choice__label,
+	.c_ui-radio:disabled + .c_ui-choice__content .c_ui-choice__label {
+		color: var(--c_ui-color-disabled-text);
+		cursor: not-allowed;
+	}
+}

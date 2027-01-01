@@ -14,6 +14,7 @@
 		font-size: var(--c_ui-font-size-sm);
 		font-weight: var(--c_ui-font-weight-medium);
 		line-height: var(--c_ui-line-height-normal);
+		cursor: pointer;
 	}
 
 	.c_ui-form-field__help,
@@ -21,6 +22,7 @@
 		margin: 0;
 		font-size: var(--c_ui-font-size-sm);
 		line-height: var(--c_ui-line-height-normal);
+		cursor: default;
 	}
 
 	.c_ui-form-field__help {
