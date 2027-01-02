@@ -1,0 +1,113 @@
+@layer c_ui.components {
+	/* 对话框仅在浏览器将其打开后使用网格布局，关闭状态继续由原生 dialog 样式隐藏。 */
+	.c_ui-dialog[open] {
+		display: grid;
+		grid-template-rows: auto minmax(0, 1fr) auto;
+		inline-size: min(36rem, calc(100vw - 2rem));
+		max-block-size: calc(100vh - 2rem);
+		max-inline-size: calc(100vw - 2rem);
+		overflow: hidden;
+		padding: 0;
+		border: 1px solid var(--c_ui-color-border);
+		border-radius: var(--c_ui-radius-lg);
+		background-color: var(--c_ui-color-surface);
+		color: var(--c_ui-color-text);
+		box-shadow: var(--c_ui-shadow-lg);
+	}
+
+	.c_ui-dialog--wide[open] {
+		inline-size: min(52rem, calc(100vw - 2rem));
+	}
+
+	.c_ui-dialog::backdrop {
+		background-color: var(--c_ui-color-overlay);
+	}
+
+	.c_ui-dialog__header,
+	.c_ui-dialog__footer {
+		display: flex;
+		align-items: center;
+		gap: var(--c_ui-spacing-md);
+		padding: var(--c_ui-spacing-lg) var(--c_ui-spacing-xl);
+	}
+
+	.c_ui-dialog__header {
+		justify-content: space-between;
+		border-block-end: 1px solid var(--c_ui-color-border);
+	}
+
+	.c_ui-dialog__title {
+		margin: 0;
+		font-size: var(--c_ui-font-size-lg);
+		line-height: 1.4;
+	}
+
+	.c_ui-dialog__title:focus-visible {
+		border-radius: var(--c_ui-radius-xs);
+		outline: 2px solid var(--c_ui-color-focus);
+		outline-offset: 4px;
+	}
+
+	.c_ui-dialog__close {
+		display: inline-grid;
+		flex: 0 0 auto;
+		inline-size: 2rem;
+		block-size: 2rem;
+		place-items: center;
+		border: 0;
+		border-radius: var(--c_ui-radius-md);
+		background: transparent;
+		color: var(--c_ui-color-text-muted);
+		font: inherit;
+		font-size: 1.25rem;
+		cursor: pointer;
+	}
+
+	.c_ui-dialog__close:hover {
+		background-color: var(--c_ui-color-surface-subtle);
+		color: var(--c_ui-color-text);
+	}
+
+	.c_ui-dialog__close:focus-visible {
+		outline: 2px solid var(--c_ui-color-focus);
+		outline-offset: 2px;
+	}
+
+	.c_ui-dialog__body {
+		min-block-size: 0;
+		overflow-y: auto;
+		padding: var(--c_ui-spacing-xl);
+	}
+
+	.c_ui-dialog__body > :first-child {
+		margin-block-start: 0;
+	}
+
+	.c_ui-dialog__body > :last-child {
+		margin-block-end: 0;
+	}
+
+	.c_ui-dialog__footer {
+		justify-content: flex-end;
+		flex-wrap: wrap;
+		border-block-start: 1px solid var(--c_ui-color-border);
+	}
+
+	.c_ui-dialog__footer > form {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: var(--c_ui-spacing-md);
+	}
+
+	@media (max-width: 36rem) {
+		.c_ui-dialog__header,
+		.c_ui-dialog__footer {
+			padding-inline: var(--c_ui-spacing-lg);
+		}
+
+		.c_ui-dialog__body {
+			padding: var(--c_ui-spacing-lg);
+		}
+	}
+}

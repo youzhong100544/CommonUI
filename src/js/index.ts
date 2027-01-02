@@ -10,3 +10,6 @@ export { initTabs } from "./components/tabs.js";
 
 /** Dropdown 组件的初始化和清理 API。 */
 export { initDropdowns } from "./components/dropdown.js";
+
+/** Dialog 组件的初始化和清理 API。 */
+export { initDialogs } from "./components/dialog.js";

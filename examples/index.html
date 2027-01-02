@@ -185,7 +185,7 @@
 			<header class="example-header">
 				<div class="example-header__content">
 					<h1>CommonUI 组件示例</h1>
-					<p>本页面展示 CommonUI 的纯 CSS Button、Card、表单控件、Badge、Tag、Table、Pagination、Empty State、Collapse 和 Switch，并使用 IIFE 构建产物验证 Alert、Tabs 和 Dropdown。</p>
+					<p>本页面展示 CommonUI 的纯 CSS Button、Card、表单控件、Badge、Tag、Table、Pagination、Empty State、Collapse 和 Switch，并使用 IIFE 构建产物验证 Alert、Tabs、Dropdown 和 Dialog。</p>
 				</div>
 				<button id="toggle-theme" class="c_ui-btn c_ui-btn--secondary" type="button" aria-pressed="false">切换到暗色</button>
 			</header>
@@ -838,6 +838,42 @@
 				</div>
 			</section>
 
+			<section id="dialog-examples" class="example-section" aria-labelledby="dialog-title">
+				<div class="example-section__header">
+					<h2 id="dialog-title">Dialog 模态对话框</h2>
+				</div>
+
+				<div class="example-group">
+					<h3>编辑用户</h3>
+					<div class="example-controls">
+						<button id="dialog-open-user" class="c_ui-btn c_ui-btn--primary" type="button" data-c-ui-dialog-open aria-haspopup="dialog" aria-controls="edit-user-dialog">打开对话框</button>
+						<button id="init-dialogs" class="c_ui-btn c_ui-btn--secondary" type="button">初始化 Dialog</button>
+						<button id="cleanup-dialogs" class="c_ui-btn c_ui-btn--ghost" type="button" disabled>清理 Dialog</button>
+					</div>
+					<p id="dialog-status" role="status" aria-live="polite">Dialog 尚未初始化。</p>
+					<p>Escape 可关闭对话框；背景不关闭对话框。关闭后焦点由浏览器恢复到打开按钮。</p>
+				</div>
+
+				<dialog id="edit-user-dialog" class="c_ui-dialog" data-c-ui-dialog aria-labelledby="edit-user-title" aria-describedby="edit-user-description">
+					<header class="c_ui-dialog__header">
+						<h3 id="edit-user-title" class="c_ui-dialog__title" tabindex="-1" autofocus>编辑用户</h3>
+						<button class="c_ui-dialog__close" type="submit" form="edit-user-actions" value="close" aria-label="关闭对话框">
+							<span aria-hidden="true">&times;</span>
+						</button>
+					</header>
+					<div class="c_ui-dialog__body">
+						<p id="edit-user-description">这是一个静态示例。点击下方按钮会通过原生 method="dialog" 提交关闭，不会保存数据。</p>
+						<p>在实际项目中，可以在这里放置表单字段、说明内容或其他常规 HTML。</p>
+					</div>
+					<footer class="c_ui-dialog__footer">
+						<form id="edit-user-actions" method="dialog">
+							<button class="c_ui-btn c_ui-btn--ghost" type="submit" value="cancel">取消</button>
+							<button class="c_ui-btn c_ui-btn--primary" type="submit" value="save">确认</button>
+						</form>
+					</footer>
+				</dialog>
+			</section>
+
 			<section class="example-section" aria-labelledby="operations-title">
 				<div class="example-section__header">
 					<h2 id="operations-title">Alert 交互验证</h2>
@@ -903,11 +939,17 @@
 			const initDropdownsButton = document.querySelector("#init-dropdowns");
 			const cleanupDropdownsButton = document.querySelector("#cleanup-dropdowns");
 			const dropdownStatus = document.querySelector("#dropdown-status");
+			const dialogExamples = document.querySelector("#dialog-examples");
+			const initDialogsButton = document.querySelector("#init-dialogs");
+			const cleanupDialogsButton = document.querySelector("#cleanup-dialogs");
+			const dialogStatus = document.querySelector("#dialog-status");
+			const editUserDialog = document.querySelector("#edit-user-dialog");
 			document.querySelector("#choice-indeterminate").indeterminate = true;
 
 			const cleanupFunctions = [];
 			let tabsCleanup;
 			let dropdownsCleanup;
+			let dialogsCleanup;
 			let initCount = 0;
 			let dynamicAlertIndex = 0;
 
@@ -1029,6 +1071,41 @@
 				}
 			}
 
+			function initializeDialogs() {
+				if (typeof window.CommonUI !== "object" || typeof window.CommonUI.initDialogs !== "function") {
+					dialogStatus.textContent = "初始化失败：CommonUI.initDialogs 未加载。";
+					initDialogsButton.disabled = true;
+					return;
+				}
+
+				try {
+					dialogsCleanup = window.CommonUI.initDialogs(dialogExamples);
+					initDialogsButton.disabled = true;
+					cleanupDialogsButton.disabled = false;
+					dialogStatus.textContent = "Dialog 已初始化。";
+				} catch (error) {
+					dialogStatus.textContent = `初始化失败：${error instanceof Error ? error.message : "发生未知错误"}`;
+					initDialogsButton.disabled = false;
+					cleanupDialogsButton.disabled = true;
+				}
+			}
+
+			function cleanupDialogs() {
+				if (!dialogsCleanup) {
+					return;
+				}
+
+				try {
+					dialogsCleanup();
+					dialogsCleanup = undefined;
+					initDialogsButton.disabled = false;
+					cleanupDialogsButton.disabled = true;
+					dialogStatus.textContent = "Dialog 已清理；重新初始化后可恢复打开交互。";
+				} catch (error) {
+					dialogStatus.textContent = `清理失败：${error instanceof Error ? error.message : "发生未知错误"}`;
+				}
+			}
+
 			function cleanupOne() {
 				const cleanup = cleanupFunctions.pop();
 				if (!cleanup) {
@@ -1138,9 +1215,16 @@
 				addLog(`关闭：已移除 ${message?.textContent ?? "Alert"}`);
 			});
 
+			editUserDialog.addEventListener("close", () => {
+				dialogStatus.textContent = `Dialog 已关闭，返回值：${editUserDialog.returnValue || "无"}`;
+			});
+			initDialogsButton.addEventListener("click", initializeDialogs);
+			cleanupDialogsButton.addEventListener("click", cleanupDialogs);
+
 			initializeAlerts();
 			initializeTabs();
 			initializeDropdowns();
+			initializeDialogs();
 		</script>
 	</body>
 </html>
