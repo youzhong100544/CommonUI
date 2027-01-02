@@ -1,0 +1,37 @@
+@charset "UTF-8";
+
+/* CommonUI Tag：用于静态展示分类和关键词，不承担状态或交互语义。 */
+
+@layer c_ui.components {
+	.c_ui-tag {
+		--c_ui-tag-background: var(--c_ui-color-surface);
+		--c_ui-tag-border-color: var(--c_ui-color-border-subtle);
+		--c_ui-tag-text-color: var(--c_ui-color-text-secondary);
+		--c_ui-tag-padding-block: var(--c_ui-spacing-xs);
+		--c_ui-tag-padding-inline: var(--c_ui-spacing-sm);
+		--c_ui-tag-font-size: var(--c_ui-font-size-sm);
+		--c_ui-tag-radius: var(--c_ui-radius-md);
+
+		display: inline-flex;
+		align-items: center;
+		max-inline-size: 100%;
+		padding-block: var(--c_ui-tag-padding-block);
+		padding-inline: var(--c_ui-tag-padding-inline);
+		border: var(--c_ui-border-width) solid var(--c_ui-tag-border-color);
+		border-radius: var(--c_ui-tag-radius);
+		background-color: var(--c_ui-tag-background);
+		color: var(--c_ui-tag-text-color);
+		font-size: var(--c_ui-tag-font-size);
+		font-weight: var(--c_ui-font-weight-medium);
+		line-height: var(--c_ui-line-height-tight);
+		vertical-align: middle;
+		white-space: nowrap;
+		cursor: default;
+	}
+
+	.c_ui-tag.c_ui-tag--sm {
+		--c_ui-tag-padding-block: 0.125rem;
+		--c_ui-tag-padding-inline: var(--c_ui-spacing-xs);
+		--c_ui-tag-font-size: var(--c_ui-font-size-xs);
+	}
+}
