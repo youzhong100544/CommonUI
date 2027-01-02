@@ -185,7 +185,7 @@
 			<header class="example-header">
 				<div class="example-header__content">
 					<h1>CommonUI 组件示例</h1>
-					<p>本页面展示 CommonUI 的纯 CSS Button、Card、表单控件、Badge、Tag、Table、Pagination、Empty State、Collapse 和 Switch，并使用 IIFE 构建产物验证 Alert 与 Tabs。</p>
+					<p>本页面展示 CommonUI 的纯 CSS Button、Card、表单控件、Badge、Tag、Table、Pagination、Empty State、Collapse 和 Switch，并使用 IIFE 构建产物验证 Alert、Tabs 和 Dropdown。</p>
 				</div>
 				<button id="toggle-theme" class="c_ui-btn c_ui-btn--secondary" type="button" aria-pressed="false">切换到暗色</button>
 			</header>
@@ -774,6 +774,70 @@
 				</div>
 			</section>
 
+			<section class="example-section" aria-labelledby="dropdown-title">
+				<div class="example-section__header">
+					<h2 id="dropdown-title">Dropdown 下拉菜单</h2>
+				</div>
+
+				<div class="example-group">
+					<h3>项目操作</h3>
+					<div id="dropdown-example-area" class="example-controls">
+						<div class="c_ui-dropdown" data-c-ui-dropdown>
+							<button id="project-actions-trigger" class="c_ui-btn c_ui-btn--secondary c_ui-dropdown__trigger" type="button" data-c-ui-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="project-actions-menu">
+								更多操作（默认同宽）
+							</button>
+							<div id="project-actions-menu" class="c_ui-dropdown__menu" data-c-ui-dropdown-menu role="menu" aria-labelledby="project-actions-trigger" hidden>
+								<button class="c_ui-dropdown__item" type="button" role="menuitem" tabindex="-1" data-dropdown-result="已选择编辑操作">编辑项目</button>
+								<button class="c_ui-dropdown__item" type="button" role="menuitem" tabindex="-1" data-dropdown-result="已选择复制操作">复制项目</button>
+								<a class="c_ui-dropdown__item" href="#dropdown-title" role="menuitem" tabindex="-1">查看项目详情</a>
+								<button class="c_ui-dropdown__item" type="button" role="menuitem" tabindex="-1" disabled>归档项目（不可用）</button>
+							</div>
+						</div>
+						<div class="c_ui-dropdown" data-c-ui-dropdown>
+							<button
+								id="project-actions-right-trigger"
+								class="c_ui-btn c_ui-btn--secondary c_ui-dropdown__trigger"
+								type="button"
+								data-c-ui-dropdown-trigger
+								aria-haspopup="menu"
+								aria-expanded="false"
+								aria-controls="project-actions-right-menu"
+							>
+								更多操作（向右展开）
+							</button>
+							<div id="project-actions-right-menu" class="c_ui-dropdown__menu c_ui-dropdown__menu--align-start" data-c-ui-dropdown-menu role="menu" aria-labelledby="project-actions-right-trigger" hidden>
+								<button class="c_ui-dropdown__item" type="button" role="menuitem" tabindex="-1" data-dropdown-result="已选择编辑操作">编辑项目</button>
+								<button class="c_ui-dropdown__item" type="button" role="menuitem" tabindex="-1" data-dropdown-result="已选择复制操作">复制项目</button>
+								<a class="c_ui-dropdown__item" href="#dropdown-title" role="menuitem" tabindex="-1">查看项目详情</a>
+								<button class="c_ui-dropdown__item" type="button" role="menuitem" tabindex="-1" disabled>归档项目（不可用）</button>
+							</div>
+						</div>
+						<div class="c_ui-dropdown" data-c-ui-dropdown>
+							<button id="project-actions-end-trigger" class="c_ui-btn c_ui-btn--secondary c_ui-dropdown__trigger" type="button" data-c-ui-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="project-actions-end-menu">
+								更多操作（右对齐，向左展开）
+							</button>
+							<div id="project-actions-end-menu" class="c_ui-dropdown__menu c_ui-dropdown__menu--align-end" data-c-ui-dropdown-menu role="menu" aria-labelledby="project-actions-end-trigger" hidden>
+								<button class="c_ui-dropdown__item" type="button" role="menuitem" tabindex="-1" data-dropdown-result="已选择编辑操作">编辑项目</button>
+								<button class="c_ui-dropdown__item" type="button" role="menuitem" tabindex="-1" data-dropdown-result="已选择复制操作">复制项目</button>
+								<a class="c_ui-dropdown__item" href="#dropdown-title" role="menuitem" tabindex="-1">查看项目详情</a>
+								<button class="c_ui-dropdown__item" type="button" role="menuitem" tabindex="-1" disabled>归档项目（不可用）</button>
+							</div>
+						</div>
+						<button id="dropdown-outside-target" class="c_ui-btn c_ui-btn--ghost" type="button">菜单外部按钮</button>
+					</div>
+					<p id="dropdown-status" role="status" aria-live="polite">Dropdown 尚未初始化。</p>
+				</div>
+
+				<div class="example-group">
+					<h3>初始化与清理</h3>
+					<div class="example-controls">
+						<button id="init-dropdowns" class="c_ui-btn c_ui-btn--primary" type="button">初始化 Dropdown</button>
+						<button id="cleanup-dropdowns" class="c_ui-btn c_ui-btn--ghost" type="button" disabled>清理 Dropdown</button>
+					</div>
+					<p>打开后可使用上下方向键、Home、End 和 Escape；点击菜单外部也会关闭。</p>
+				</div>
+			</section>
+
 			<section class="example-section" aria-labelledby="operations-title">
 				<div class="example-section__header">
 					<h2 id="operations-title">Alert 交互验证</h2>
@@ -835,10 +899,15 @@
 			const initTabsButton = document.querySelector("#init-tabs");
 			const cleanupTabsButton = document.querySelector("#cleanup-tabs");
 			const tabsStatus = document.querySelector("#tabs-status");
+			const dropdownExamples = document.querySelector("#dropdown-example-area");
+			const initDropdownsButton = document.querySelector("#init-dropdowns");
+			const cleanupDropdownsButton = document.querySelector("#cleanup-dropdowns");
+			const dropdownStatus = document.querySelector("#dropdown-status");
 			document.querySelector("#choice-indeterminate").indeterminate = true;
 
 			const cleanupFunctions = [];
 			let tabsCleanup;
+			let dropdownsCleanup;
 			let initCount = 0;
 			let dynamicAlertIndex = 0;
 
@@ -925,6 +994,41 @@
 				}
 			}
 
+			function initializeDropdowns() {
+				if (typeof window.CommonUI !== "object" || typeof window.CommonUI.initDropdowns !== "function") {
+					dropdownStatus.textContent = "初始化失败：CommonUI.initDropdowns 未加载。";
+					initDropdownsButton.disabled = true;
+					return;
+				}
+
+				try {
+					dropdownsCleanup = window.CommonUI.initDropdowns(dropdownExamples);
+					initDropdownsButton.disabled = true;
+					cleanupDropdownsButton.disabled = false;
+					dropdownStatus.textContent = "Dropdown 已初始化。";
+				} catch (error) {
+					dropdownStatus.textContent = `初始化失败：${error instanceof Error ? error.message : "发生未知错误"}`;
+					initDropdownsButton.disabled = false;
+					cleanupDropdownsButton.disabled = true;
+				}
+			}
+
+			function cleanupDropdowns() {
+				if (!dropdownsCleanup) {
+					return;
+				}
+
+				try {
+					dropdownsCleanup();
+					dropdownsCleanup = undefined;
+					initDropdownsButton.disabled = false;
+					cleanupDropdownsButton.disabled = true;
+					dropdownStatus.textContent = "Dropdown 已清理；重新初始化后可恢复交互。";
+				} catch (error) {
+					dropdownStatus.textContent = `清理失败：${error instanceof Error ? error.message : "发生未知错误"}`;
+				}
+			}
+
 			function cleanupOne() {
 				const cleanup = cleanupFunctions.pop();
 				if (!cleanup) {
@@ -1004,6 +1108,21 @@
 			});
 			initTabsButton.addEventListener("click", initializeTabs);
 			cleanupTabsButton.addEventListener("click", cleanupTabs);
+			initDropdownsButton.addEventListener("click", initializeDropdowns);
+			cleanupDropdownsButton.addEventListener("click", cleanupDropdowns);
+
+			dropdownExamples.addEventListener("click", (event) => {
+				if (!(event.target instanceof Element)) {
+					return;
+				}
+
+				const menuItem = event.target.closest('[role="menuitem"]');
+				if (!menuItem || menuItem.matches(":disabled") || menuItem.getAttribute("aria-disabled") === "true") {
+					return;
+				}
+
+				dropdownStatus.textContent = menuItem.dataset.dropdownResult ?? `已选择：${menuItem.textContent.trim()}`;
+			});
 
 			alertList.addEventListener("c-ui-alert:close", (event) => {
 				const alert = event.detail.alert;
@@ -1021,6 +1140,7 @@
 
 			initializeAlerts();
 			initializeTabs();
+			initializeDropdowns();
 		</script>
 	</body>
 </html>

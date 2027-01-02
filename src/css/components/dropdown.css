@@ -1,0 +1,102 @@
+@charset "UTF-8";
+
+/* CommonUI Dropdown：为按钮触发的操作菜单提供定位、状态和键盘焦点样式。 */
+
+@layer c_ui.components {
+	.c_ui-dropdown {
+		position: relative;
+		display: inline-block;
+		vertical-align: middle;
+	}
+
+	.c_ui-dropdown__trigger {
+		&::after {
+			inline-size: 0.4rem;
+			block-size: 0.4rem;
+			margin-inline-start: var(--c_ui-spacing-xs);
+			border-inline-end: var(--c_ui-border-width-strong) solid currentColor;
+			border-block-end: var(--c_ui-border-width-strong) solid currentColor;
+			content: "";
+			transform: translateY(-0.1rem) rotate(45deg);
+		}
+
+		&[aria-expanded="true"]::after {
+			transform: translateY(0.1rem) rotate(225deg);
+		}
+	}
+
+	/* 默认菜单与触发器同宽，并按内联末端对齐。 */
+	.c_ui-dropdown__menu {
+		position: absolute;
+		z-index: var(--c_ui-z-index-dropdown);
+		inset-block-start: calc(100% + var(--c_ui-spacing-xs));
+		inset-inline-end: 0;
+		inline-size: 100%;
+		min-inline-size: 0;
+		max-inline-size: 100%;
+		margin: 0;
+		padding: var(--c_ui-spacing-xs);
+		border: var(--c_ui-border-width) solid var(--c_ui-color-border-subtle);
+		border-radius: var(--c_ui-radius-md);
+		background-color: var(--c_ui-color-surface);
+		box-shadow: var(--c_ui-shadow-md);
+		color: var(--c_ui-color-text);
+		list-style: none;
+		box-sizing: border-box;
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	/* 可选右对齐布局：菜单按内容定宽，并与触发器内联末端对齐。 */
+	.c_ui-dropdown__menu--align-end {
+		inline-size: max-content;
+		min-inline-size: min(12rem, calc(100vw - 2rem));
+		max-inline-size: min(20rem, calc(100vw - 2rem));
+	}
+
+	/* 可选内容宽度布局：菜单改为与触发器内联起始端对齐。 */
+	.c_ui-dropdown__menu--align-start {
+		inset-inline-start: 0;
+		inset-inline-end: auto;
+		inline-size: max-content;
+		min-inline-size: min(12rem, calc(100vw - 2rem));
+		max-inline-size: min(20rem, calc(100vw - 2rem));
+	}
+
+	.c_ui-dropdown__item {
+		display: flex;
+		align-items: center;
+		gap: var(--c_ui-spacing-sm);
+		inline-size: 100%;
+		min-inline-size: 0;
+		padding: var(--c_ui-spacing-sm) var(--c_ui-spacing-md);
+		border: 0;
+		border-radius: var(--c_ui-radius-sm);
+		background-color: transparent;
+		color: inherit;
+		font: inherit;
+		line-height: var(--c_ui-line-height-normal);
+		text-align: start;
+		text-decoration: none;
+		white-space: normal;
+		cursor: pointer;
+
+		&:hover:not(:disabled):not([aria-disabled="true"]) {
+			background-color: var(--c_ui-color-surface-subtle);
+			color: var(--c_ui-color-text);
+		}
+
+		&:focus-visible {
+			outline: var(--c_ui-border-width-strong) solid var(--c_ui-color-focus);
+			outline-offset: calc(-1 * var(--c_ui-border-width-strong));
+		}
+
+		&:disabled,
+		&[aria-disabled="true"] {
+			color: var(--c_ui-color-disabled-text);
+			cursor: not-allowed;
+		}
+	}
+}
