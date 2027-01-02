@@ -1,0 +1,85 @@
+@charset "UTF-8";
+
+/* CommonUI Collapse：为原生 details/summary 折叠面板提供主题化样式。 */
+
+@layer c_ui.components {
+	.c_ui-collapse {
+		--c_ui-collapse-border-color: var(--c_ui-color-border-subtle);
+		--c_ui-collapse-focus-color: var(--c_ui-color-focus);
+		--c_ui-collapse-radius: var(--c_ui-radius-md);
+		--c_ui-collapse-trigger-padding-block: var(--c_ui-spacing-md);
+		--c_ui-collapse-trigger-padding-inline: var(--c_ui-spacing-lg);
+		--c_ui-collapse-panel-padding-block: var(--c_ui-spacing-md);
+		--c_ui-collapse-panel-padding-inline: var(--c_ui-spacing-lg);
+
+		max-inline-size: 100%;
+		border: var(--c_ui-border-width) solid var(--c_ui-collapse-border-color);
+		border-radius: var(--c_ui-collapse-radius);
+		color: var(--c_ui-color-text);
+	}
+
+	.c_ui-collapse__item + .c_ui-collapse__item {
+		border-block-start: var(--c_ui-border-width) solid var(--c_ui-collapse-border-color);
+	}
+
+	.c_ui-collapse__trigger {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--c_ui-spacing-lg);
+		padding: var(--c_ui-collapse-trigger-padding-block) var(--c_ui-collapse-trigger-padding-inline);
+		background-color: var(--c_ui-color-surface);
+		color: var(--c_ui-color-text);
+		font-weight: var(--c_ui-font-weight-medium);
+		line-height: var(--c_ui-line-height-normal);
+		cursor: pointer;
+		list-style: none;
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+
+		&::after {
+			inline-size: 0.5rem;
+			block-size: 0.5rem;
+			flex: 0 0 0.5rem;
+			border-inline-end: var(--c_ui-border-width-strong) solid currentColor;
+			border-block-end: var(--c_ui-border-width-strong) solid currentColor;
+			content: "";
+			transform: rotate(45deg);
+		}
+
+		&:hover {
+			background-color: var(--c_ui-color-surface-subtle);
+		}
+
+		&:focus-visible {
+			position: relative;
+			z-index: 1;
+			outline: var(--c_ui-border-width-strong) solid var(--c_ui-collapse-focus-color);
+			outline-offset: calc(-1 * var(--c_ui-border-width-strong));
+		}
+	}
+
+	.c_ui-collapse__item[open] > .c_ui-collapse__trigger {
+		border-block-end: var(--c_ui-border-width) solid var(--c_ui-collapse-border-color);
+
+		&::after {
+			transform: rotate(225deg);
+		}
+	}
+
+	.c_ui-collapse__panel {
+		padding: var(--c_ui-collapse-panel-padding-block) var(--c_ui-collapse-panel-padding-inline);
+		color: var(--c_ui-color-text-secondary);
+		line-height: var(--c_ui-line-height-normal);
+
+		& > :first-child {
+			margin-block-start: 0;
+		}
+
+		& > :last-child {
+			margin-block-end: 0;
+		}
+	}
+}

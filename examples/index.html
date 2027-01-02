@@ -185,7 +185,7 @@
 			<header class="example-header">
 				<div class="example-header__content">
 					<h1>CommonUI 组件示例</h1>
-					<p>本页面展示 CommonUI 的纯 CSS Button、Card、表单控件、Badge、Tag、Table、Pagination、Empty State 和 Switch，并使用 IIFE 构建产物验证 Alert 与 Tabs。</p>
+					<p>本页面展示 CommonUI 的纯 CSS Button、Card、表单控件、Badge、Tag、Table、Pagination、Empty State、Collapse 和 Switch，并使用 IIFE 构建产物验证 Alert 与 Tabs。</p>
 				</div>
 				<button id="toggle-theme" class="c_ui-btn c_ui-btn--secondary" type="button" aria-pressed="false">切换到暗色</button>
 			</header>
@@ -666,6 +666,36 @@
 						<button id="cleanup-tabs" class="c_ui-btn c_ui-btn--ghost" type="button" disabled>清理 Tabs</button>
 					</div>
 					<p id="tabs-status" role="status" aria-live="polite">Tabs 尚未初始化。</p>
+				</div>
+			</section>
+
+			<section class="example-section" aria-labelledby="collapse-title">
+				<div class="example-section__header">
+					<h2 id="collapse-title">Collapse 折叠面板</h2>
+				</div>
+
+				<div class="example-group">
+					<h3>独立展开与初始状态</h3>
+					<div class="c_ui-collapse">
+						<details class="c_ui-collapse__item" open>
+							<summary class="c_ui-collapse__trigger">默认展开：账户资料</summary>
+							<div class="c_ui-collapse__panel">
+								<p>此面板通过原生 <code>open</code> 属性初始展开。可以使用键盘聚焦标题，并按 Enter 或 Space 切换。</p>
+							</div>
+						</details>
+						<details class="c_ui-collapse__item" open>
+							<summary class="c_ui-collapse__trigger">同时展开：通知偏好</summary>
+							<div class="c_ui-collapse__panel">
+								<p>此面板可与其他面板同时保持展开，宿主页面无需额外 JavaScript 管理状态。</p>
+							</div>
+						</details>
+						<details class="c_ui-collapse__item">
+							<summary class="c_ui-collapse__trigger">默认收起：安全说明</summary>
+							<div class="c_ui-collapse__panel">
+								<p>未设置 <code>open</code> 属性时，面板默认收起；浏览器会隐藏其内容并管理键盘交互。</p>
+							</div>
+						</details>
+					</div>
 				</div>
 			</section>
 
