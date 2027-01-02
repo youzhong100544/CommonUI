@@ -1,0 +1,76 @@
+@charset "UTF-8";
+
+/* CommonUI Pagination：为由宿主提供链接和页码的原生分页导航定义静态样式。 */
+
+@layer c_ui.components {
+	.c_ui-pagination {
+		--c_ui-pagination-gap: var(--c_ui-spacing-xs);
+		--c_ui-pagination-item-size: 2.5rem;
+		--c_ui-pagination-radius: var(--c_ui-radius-md);
+
+		max-inline-size: 100%;
+	}
+
+	.c_ui-pagination__list {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: var(--c_ui-pagination-gap);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.c_ui-pagination__link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-inline-size: var(--c_ui-pagination-item-size);
+		min-block-size: var(--c_ui-pagination-item-size);
+		padding-inline: var(--c_ui-spacing-sm);
+		border: var(--c_ui-border-width) solid var(--c_ui-color-border-subtle);
+		border-radius: var(--c_ui-pagination-radius);
+		background-color: var(--c_ui-color-surface);
+		color: var(--c_ui-color-text);
+		font-size: var(--c_ui-font-size-sm);
+		line-height: var(--c_ui-line-height-tight);
+		text-align: center;
+		text-decoration: none;
+		white-space: nowrap;
+		cursor: pointer;
+
+		&:hover:not([aria-current="page"]):not([aria-disabled="true"]) {
+			border-color: var(--c_ui-color-border-strong);
+			background-color: var(--c_ui-color-surface-subtle);
+		}
+
+		&:focus-visible {
+			outline: var(--c_ui-border-width-strong) solid var(--c_ui-color-focus);
+			outline-offset: 2px;
+		}
+
+		&[aria-current="page"] {
+			border-color: var(--c_ui-color-primary);
+			background-color: var(--c_ui-color-primary);
+			color: var(--c_ui-color-primary-text);
+			font-weight: var(--c_ui-font-weight-semibold);
+			cursor: default;
+		}
+
+		&[aria-disabled="true"] {
+			border-color: transparent;
+			background-color: transparent;
+			color: var(--c_ui-color-disabled-text);
+			cursor: default;
+		}
+	}
+
+	.c_ui-pagination__ellipsis {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-inline-size: var(--c_ui-pagination-item-size);
+		min-block-size: var(--c_ui-pagination-item-size);
+		color: var(--c_ui-color-text-secondary);
+	}
+}
