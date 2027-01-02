@@ -107,6 +107,15 @@
 				gap: 1.25rem;
 			}
 
+			.example-empty-state-list {
+				display: grid;
+				gap: 1rem;
+			}
+
+			.example-empty-table {
+				--c_ui-table-min-inline-size: 0;
+			}
+
 			.example-focus-test {
 				display: flex;
 				align-items: center;
@@ -171,7 +180,7 @@
 			<header class="example-header">
 				<div class="example-header__content">
 					<h1>CommonUI 组件示例</h1>
-					<p>本页面展示 CommonUI 的纯 CSS Button、Card、表单控件、Badge、Tag 和 Switch，并使用 IIFE 构建产物验证 Alert。</p>
+					<p>本页面展示 CommonUI 的纯 CSS Button、Card、表单控件、Badge、Tag、Table、Pagination、Empty State 和 Switch，并使用 IIFE 构建产物验证 Alert。</p>
 				</div>
 				<button id="toggle-theme" class="c_ui-btn c_ui-btn--secondary" type="button" aria-pressed="false">切换到暗色</button>
 			</header>
@@ -547,6 +556,52 @@
 							<li><span class="c_ui-pagination__link" aria-disabled="true">下一页</span></li>
 						</ul>
 					</nav>
+				</div>
+			</section>
+
+			<section class="example-section" aria-labelledby="empty-states-title">
+				<div class="example-section__header">
+					<h2 id="empty-states-title">Empty State 空状态</h2>
+				</div>
+
+				<div class="example-empty-state-list">
+					<section class="c_ui-empty-state" aria-labelledby="empty-posts-title">
+						<h3 id="empty-posts-title" class="c_ui-empty-state__title">暂无文章</h3>
+						<p class="c_ui-empty-state__description">发布的文章会显示在这里。</p>
+					</section>
+
+					<section class="c_ui-empty-state" aria-labelledby="empty-search-title">
+						<h3 id="empty-search-title" class="c_ui-empty-state__title">没有找到匹配的用户</h3>
+						<p class="c_ui-empty-state__description">试试调整搜索关键词，或查看全部用户。</p>
+						<div class="c_ui-empty-state__actions">
+							<a class="c_ui-btn c_ui-btn--secondary c_ui-btn--sm" href="#tables-title">查看全部用户</a>
+						</div>
+					</section>
+
+					<div class="c_ui-table-container example-empty-table" role="region" aria-label="空的导入任务表格" tabindex="0">
+						<table class="c_ui-table">
+							<caption>
+								导入任务
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">文件名</th>
+									<th scope="col">提交时间</th>
+									<th scope="col">状态</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td colspan="3">
+										<div class="c_ui-empty-state">
+											<p class="c_ui-empty-state__title">暂无导入任务</p>
+											<p class="c_ui-empty-state__description">创建或导入任务后，会在此处显示处理状态。</p>
+										</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
 				</div>
 			</section>
 

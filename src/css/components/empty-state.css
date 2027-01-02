@@ -1,0 +1,51 @@
+@charset "UTF-8";
+
+/* CommonUI Empty State：为宿主按需呈现的空内容提示提供静态布局。 */
+
+@layer c_ui.components {
+	.c_ui-empty-state {
+		--c_ui-empty-state-padding-block: var(--c_ui-spacing-2xl);
+		--c_ui-empty-state-padding-inline: var(--c_ui-spacing-lg);
+		--c_ui-empty-state-gap: var(--c_ui-spacing-sm);
+		--c_ui-empty-state-content-max-inline-size: 36rem;
+
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: var(--c_ui-empty-state-gap);
+		inline-size: 100%;
+		max-inline-size: 100%;
+		min-block-size: 12rem;
+		margin-inline: auto;
+		padding: var(--c_ui-empty-state-padding-block) var(--c_ui-empty-state-padding-inline);
+		color: var(--c_ui-color-text-secondary);
+		text-align: center;
+	}
+
+	.c_ui-empty-state__title {
+		max-inline-size: var(--c_ui-empty-state-content-max-inline-size);
+		margin: 0;
+		color: var(--c_ui-color-text);
+		font-size: var(--c_ui-font-size-lg);
+		font-weight: var(--c_ui-font-weight-semibold);
+		line-height: var(--c_ui-line-height-tight);
+	}
+
+	.c_ui-empty-state__description {
+		max-inline-size: var(--c_ui-empty-state-content-max-inline-size);
+		margin: 0;
+		color: var(--c_ui-color-text-secondary);
+		font-size: var(--c_ui-font-size-sm);
+		line-height: var(--c_ui-line-height-normal);
+	}
+
+	.c_ui-empty-state__actions {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: var(--c_ui-spacing-sm);
+		margin-block-start: var(--c_ui-spacing-xs);
+	}
+}
