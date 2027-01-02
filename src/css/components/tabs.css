@@ -1,0 +1,76 @@
+@charset "UTF-8";
+
+/* CommonUI Tabs：为原生按钮标签和关联面板提供可组合的标签页样式。 */
+
+@layer c_ui.components {
+	.c_ui-tabs {
+		--c_ui-tabs-gap: var(--c_ui-spacing-xs);
+		--c_ui-tabs-border-color: var(--c_ui-color-border-subtle);
+		--c_ui-tabs-focus-color: var(--c_ui-color-focus);
+		--c_ui-tabs-radius: var(--c_ui-radius-sm);
+
+		max-inline-size: 100%;
+		min-inline-size: 0;
+		color: var(--c_ui-color-text);
+	}
+
+	.c_ui-tabs__list {
+		display: flex;
+		align-items: end;
+		gap: var(--c_ui-tabs-gap);
+		max-inline-size: 100%;
+		overflow-x: auto;
+		border-block-end: var(--c_ui-border-width) solid var(--c_ui-tabs-border-color);
+	}
+
+	.c_ui-tabs__tab {
+		flex: 0 0 auto;
+		min-block-size: 2.75rem;
+		margin-block-end: calc(-1 * var(--c_ui-border-width));
+		padding: var(--c_ui-spacing-sm) var(--c_ui-spacing-md);
+		border: 0;
+		border-block-end: var(--c_ui-border-width-strong) solid transparent;
+		border-start-start-radius: var(--c_ui-tabs-radius);
+		border-start-end-radius: var(--c_ui-tabs-radius);
+		background-color: transparent;
+		color: var(--c_ui-color-text-secondary);
+		font: inherit;
+		font-size: var(--c_ui-font-size-sm);
+		font-weight: var(--c_ui-font-weight-medium);
+		line-height: var(--c_ui-line-height-tight);
+		text-align: center;
+		white-space: nowrap;
+		cursor: pointer;
+
+		&:hover:not([aria-selected="true"]):not(:disabled):not([aria-disabled="true"]) {
+			background-color: var(--c_ui-color-surface-subtle);
+			color: var(--c_ui-color-text);
+		}
+
+		&:focus-visible {
+			position: relative;
+			z-index: 1;
+			outline: var(--c_ui-border-width-strong) solid var(--c_ui-tabs-focus-color);
+			outline-offset: -2px;
+		}
+
+		&[aria-selected="true"] {
+			border-block-end-color: var(--c_ui-color-primary);
+			color: var(--c_ui-color-primary);
+		}
+
+		&:disabled,
+		&[aria-disabled="true"] {
+			color: var(--c_ui-color-disabled-text);
+			cursor: not-allowed;
+		}
+	}
+
+	.c_ui-tabs__panel {
+		padding-block: var(--c_ui-spacing-lg);
+	}
+
+	.c_ui-tabs__panel[hidden] {
+		display: none;
+	}
+}

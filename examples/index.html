@@ -112,6 +112,11 @@
 				gap: 1rem;
 			}
 
+			.example-tabs-list {
+				display: grid;
+				gap: 1rem;
+			}
+
 			.example-empty-table {
 				--c_ui-table-min-inline-size: 0;
 			}
@@ -180,7 +185,7 @@
 			<header class="example-header">
 				<div class="example-header__content">
 					<h1>CommonUI 组件示例</h1>
-					<p>本页面展示 CommonUI 的纯 CSS Button、Card、表单控件、Badge、Tag、Table、Pagination、Empty State 和 Switch，并使用 IIFE 构建产物验证 Alert。</p>
+					<p>本页面展示 CommonUI 的纯 CSS Button、Card、表单控件、Badge、Tag、Table、Pagination、Empty State 和 Switch，并使用 IIFE 构建产物验证 Alert 与 Tabs。</p>
 				</div>
 				<button id="toggle-theme" class="c_ui-btn c_ui-btn--secondary" type="button" aria-pressed="false">切换到暗色</button>
 			</header>
@@ -605,6 +610,65 @@
 				</div>
 			</section>
 
+			<section class="example-section" aria-labelledby="tabs-title">
+				<div class="example-section__header">
+					<h2 id="tabs-title">Tabs 标签页</h2>
+				</div>
+
+				<div id="tabs-examples" class="example-tabs-list">
+					<div id="tabs-demo" class="c_ui-tabs" data-c-ui-tabs>
+						<div class="c_ui-tabs__list" role="tablist" aria-label="用户设置">
+							<button id="user-profile-tab" class="c_ui-tabs__tab" type="button" role="tab" aria-selected="true" aria-controls="user-profile-panel" tabindex="0">基本信息</button>
+							<button id="user-permissions-tab" class="c_ui-tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="user-permissions-panel" tabindex="-1">权限设置</button>
+							<button id="user-security-tab" class="c_ui-tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="user-security-panel" tabindex="-1">安全设置</button>
+							<button id="user-billing-tab" class="c_ui-tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="user-billing-panel" tabindex="-1" disabled>账单设置</button>
+						</div>
+						<section id="user-profile-panel" class="c_ui-tabs__panel" role="tabpanel" aria-labelledby="user-profile-tab" tabindex="0">
+							<h3>基本信息</h3>
+							<p>维护用户姓名、邮箱和个人资料。</p>
+						</section>
+						<section id="user-permissions-panel" class="c_ui-tabs__panel" role="tabpanel" aria-labelledby="user-permissions-tab" tabindex="0" hidden>
+							<h3>权限设置</h3>
+							<p>管理用户角色及其可访问的功能。</p>
+						</section>
+						<section id="user-security-panel" class="c_ui-tabs__panel" role="tabpanel" aria-labelledby="user-security-tab" tabindex="0" hidden>
+							<h3>安全设置</h3>
+							<p>查看登录方式和账户安全选项。</p>
+						</section>
+						<section id="user-billing-panel" class="c_ui-tabs__panel" role="tabpanel" aria-labelledby="user-billing-tab" tabindex="0" hidden>
+							<h3>账单设置</h3>
+							<p>该标签当前不可用。</p>
+						</section>
+					</div>
+
+					<div id="tabs-rtl-demo" class="c_ui-tabs" data-c-ui-tabs dir="rtl">
+						<div class="c_ui-tabs__list" role="tablist" aria-label="账户设置（从右向左）">
+							<button id="rtl-profile-tab" class="c_ui-tabs__tab" type="button" role="tab" aria-selected="true" aria-controls="rtl-profile-panel" tabindex="0">个人资料</button>
+							<button id="rtl-security-tab" class="c_ui-tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="rtl-security-panel" tabindex="-1">安全设置</button>
+							<button id="rtl-notifications-tab" class="c_ui-tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="rtl-notifications-panel" tabindex="-1">通知设置</button>
+						</div>
+						<section id="rtl-profile-panel" class="c_ui-tabs__panel" role="tabpanel" aria-labelledby="rtl-profile-tab" tabindex="0">
+							<p dir="rtl">此区域演示从右向左的阅读方向，可在此维护个人资料。</p>
+						</section>
+						<section id="rtl-security-panel" class="c_ui-tabs__panel" role="tabpanel" aria-labelledby="rtl-security-tab" tabindex="0" hidden>
+							<p dir="rtl">管理账户安全选项。</p>
+						</section>
+						<section id="rtl-notifications-panel" class="c_ui-tabs__panel" role="tabpanel" aria-labelledby="rtl-notifications-tab" tabindex="0" hidden>
+							<p dir="rtl">管理通知偏好设置。</p>
+						</section>
+					</div>
+				</div>
+
+				<div class="example-group">
+					<h3>初始化与清理</h3>
+					<div class="example-controls">
+						<button id="init-tabs" class="c_ui-btn c_ui-btn--primary" type="button">初始化 Tabs</button>
+						<button id="cleanup-tabs" class="c_ui-btn c_ui-btn--ghost" type="button" disabled>清理 Tabs</button>
+					</div>
+					<p id="tabs-status" role="status" aria-live="polite">Tabs 尚未初始化。</p>
+				</div>
+			</section>
+
 			<section class="example-section" aria-labelledby="switches-title">
 				<div class="example-section__header">
 					<h2 id="switches-title">Switch 开关</h2>
@@ -737,9 +801,14 @@
 			const toggleThemeButton = document.querySelector("#toggle-theme");
 			const clearLogButton = document.querySelector("#clear-log");
 			const preventNextClose = document.querySelector("#prevent-next-close");
+			const tabsExamples = document.querySelector("#tabs-examples");
+			const initTabsButton = document.querySelector("#init-tabs");
+			const cleanupTabsButton = document.querySelector("#cleanup-tabs");
+			const tabsStatus = document.querySelector("#tabs-status");
 			document.querySelector("#choice-indeterminate").indeterminate = true;
 
 			const cleanupFunctions = [];
+			let tabsCleanup;
 			let initCount = 0;
 			let dynamicAlertIndex = 0;
 
@@ -788,6 +857,41 @@
 				} catch (error) {
 					addLog(`初始化：${error instanceof Error ? error.message : "发生未知错误"}`);
 					setDependentControlsDisabled(true);
+				}
+			}
+
+			function initializeTabs() {
+				if (typeof window.CommonUI !== "object" || typeof window.CommonUI.initTabs !== "function") {
+					tabsStatus.textContent = "初始化失败：CommonUI.initTabs 未加载。";
+					initTabsButton.disabled = true;
+					return;
+				}
+
+				try {
+					tabsCleanup = window.CommonUI.initTabs(tabsExamples);
+					initTabsButton.disabled = true;
+					cleanupTabsButton.disabled = false;
+					tabsStatus.textContent = "Tabs 已初始化。使用左右方向键、Home 和 End 切换标签。";
+				} catch (error) {
+					tabsStatus.textContent = `初始化失败：${error instanceof Error ? error.message : "发生未知错误"}`;
+					initTabsButton.disabled = false;
+					cleanupTabsButton.disabled = true;
+				}
+			}
+
+			function cleanupTabs() {
+				if (!tabsCleanup) {
+					return;
+				}
+
+				try {
+					tabsCleanup();
+					tabsCleanup = undefined;
+					initTabsButton.disabled = false;
+					cleanupTabsButton.disabled = true;
+					tabsStatus.textContent = "Tabs 已清理；重新初始化后可恢复切换。";
+				} catch (error) {
+					tabsStatus.textContent = `清理失败：${error instanceof Error ? error.message : "发生未知错误"}`;
 				}
 			}
 
@@ -868,6 +972,8 @@
 			clearLogButton.addEventListener("click", () => {
 				alertLog.replaceChildren();
 			});
+			initTabsButton.addEventListener("click", initializeTabs);
+			cleanupTabsButton.addEventListener("click", cleanupTabs);
 
 			alertList.addEventListener("c-ui-alert:close", (event) => {
 				const alert = event.detail.alert;
@@ -884,6 +990,7 @@
 			});
 
 			initializeAlerts();
+			initializeTabs();
 		</script>
 	</body>
 </html>

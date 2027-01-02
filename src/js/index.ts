@@ -4,3 +4,6 @@
 
 /** Alert 组件的初始化和清理 API。 */
 export { initAlerts } from "./components/alert.js";
+
+/** Tabs 组件的初始化和清理 API。 */
+export { initTabs } from "./components/tabs.js";
