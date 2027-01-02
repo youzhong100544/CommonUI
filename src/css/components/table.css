@@ -1,0 +1,69 @@
+@charset "UTF-8";
+
+/* CommonUI Table：为原生 HTML 表格提供静态数据展示样式和窄屏滚动容器。 */
+
+@layer c_ui.components {
+	.c_ui-table-container {
+		--c_ui-table-min-inline-size: 44rem;
+		--c_ui-table-cell-padding-block: var(--c_ui-spacing-md);
+		--c_ui-table-cell-padding-inline: var(--c_ui-spacing-lg);
+		--c_ui-table-border-color: var(--c_ui-color-border-subtle);
+		--c_ui-table-header-background: var(--c_ui-color-surface-subtle);
+		--c_ui-table-stripe-background: var(--c_ui-color-surface-subtle);
+
+		max-inline-size: 100%;
+		overflow-x: auto;
+		border: var(--c_ui-border-width) solid var(--c_ui-table-border-color);
+		border-radius: var(--c_ui-radius-md);
+		background-color: var(--c_ui-color-surface);
+
+		&:focus-visible {
+			outline: var(--c_ui-border-width-strong) solid var(--c_ui-color-focus);
+			outline-offset: 2px;
+		}
+	}
+
+	.c_ui-table {
+		inline-size: 100%;
+		min-inline-size: var(--c_ui-table-min-inline-size);
+		border-collapse: collapse;
+		color: var(--c_ui-color-text);
+		font-size: var(--c_ui-font-size-sm);
+		line-height: var(--c_ui-line-height-normal);
+		text-align: start;
+
+		caption {
+			padding: var(--c_ui-table-cell-padding-block) var(--c_ui-table-cell-padding-inline);
+			color: var(--c_ui-color-text);
+			font-size: var(--c_ui-font-size-md);
+			font-weight: var(--c_ui-font-weight-semibold);
+			text-align: start;
+		}
+
+		th,
+		td {
+			padding: var(--c_ui-table-cell-padding-block) var(--c_ui-table-cell-padding-inline);
+			border-bottom: var(--c_ui-border-width) solid var(--c_ui-table-border-color);
+			text-align: start;
+			vertical-align: middle;
+		}
+
+		thead {
+			background-color: var(--c_ui-table-header-background);
+
+			th {
+				color: var(--c_ui-color-text-secondary);
+				font-weight: var(--c_ui-font-weight-semibold);
+				white-space: nowrap;
+			}
+		}
+
+		tbody tr:last-child td {
+			border-bottom: 0;
+		}
+
+		&.c_ui-table--striped tbody tr:nth-child(even) {
+			background-color: var(--c_ui-table-stripe-background);
+		}
+	}
+}
